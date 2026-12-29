@@ -1,0 +1,52 @@
+/* The thread runs through the chosen engine's work, and the ruler counts the minutes. */
+#phillip label i::before,
+#phillip label i::after {
+  content: '';
+  position: absolute;
+  background: var(--red);
+}
+#phillip label i::before {
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  transform-origin: left;
+}
+#phillip label i::after {
+  right: -0.3em;
+  top: calc(50% - 0.3em);
+  width: 0.6em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+#phillip label:not(:has(:checked)) i::before {
+  transform: scaleX(0);
+}
+#phillip label:not(:has(:checked)) i::after {
+  background: var(--ink);
+  transform: scale(0.7);
+}
+.minutes {
+  position: relative;
+  width: var(--ruler);
+  height: 2.1em;
+  margin: 0.1rem 0 0.5rem var(--name);
+  border-top: 1px solid var(--ink);
+  background:
+    linear-gradient(90deg, var(--ink) 1px, transparent 0) 0 0 / calc(100% / 15) 0.35em repeat-x,
+    linear-gradient(var(--ink), var(--ink)) 100% 0 / 1px 0.35em no-repeat;
+}
+.minutes b {
+  position: absolute;
+  top: 0.45em;
+  font-weight: inherit;
+  transform: translateX(-50%);
+}
+.minutes b:nth-child(2) {
+  left: calc(400% / 15);
+}
+.minutes b:nth-child(3) {
+  left: 100%;
+  white-space: nowrap;
+}
+#phillip fieldset > p:last-child {
+  color: var(--soft);
+}

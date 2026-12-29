@@ -1,0 +1,20 @@
+#phillip {
+  --rise: 41vw;
+  --soft: #565651;
+  position: relative;
+}
+#phillip .drawing-column {
+  margin-bottom: var(--rise);
+}
+#phillip .chapter {
+  min-height: calc(var(--rise) + 8vw);
+  padding: clamp(4rem, 7vw, 12rem) 46% 0 8%;
+}
+/* Only this stretch of thread grows when the notes open. */
+.turn {
+  position: relative;
+  flex: 1;
+}
+.feed {
+  display: none;
+}

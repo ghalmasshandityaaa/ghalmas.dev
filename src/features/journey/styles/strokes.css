@@ -1,0 +1,29 @@
+.journey svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--ink-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.engraving svg {
+  aspect-ratio: var(--plate-ratio);
+}
+.journey svg path {
+  vector-effect: non-scaling-stroke;
+}
+.journey .thread,
+.journey .bead {
+  stroke: var(--red);
+  stroke-width: var(--wire);
+}
+.journey .dots {
+  stroke-width: var(--node);
+}
+.journey .bead {
+  stroke-width: calc(var(--node) * 1.72);
+}

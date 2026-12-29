@@ -1,0 +1,74 @@
+/* Two runs on one ruler: a minute is as long in both, so the lengths compare the times. */
+#phillip fieldset {
+  --name: 3.6em;
+  --lines: 36;
+  --ruler: calc(100% - var(--name) - 6.4em);
+  min-width: 0;
+  max-width: 46rem;
+  margin: 1.6rem 0 0;
+  border: none;
+  padding: 0;
+  font-size: var(--small);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+#phillip legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-weight: 560;
+}
+#phillip label {
+  display: flex;
+  min-height: 2.875rem;
+  align-items: center;
+  color: var(--soft);
+  white-space: nowrap;
+  cursor: pointer;
+}
+#phillip label:is(:hover, :has(:checked)) {
+  color: var(--ink);
+}
+#phillip label:has(:checked) {
+  font-weight: 600;
+}
+#phillip label span {
+  width: var(--name);
+}
+/* The radio is the node the run starts from, at minute 0. */
+#phillip input {
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 1.13em;
+  aspect-ratio: 1;
+  margin: 0 -0.565em;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  font: inherit;
+  cursor: inherit;
+}
+#phillip input:checked {
+  border-color: var(--red);
+  background: var(--red);
+  box-shadow: inset 0 0 0 0.16em var(--paper);
+}
+/* The same number of lines in both runs: the shorter the run, the denser the work. */
+#phillip label i {
+  position: relative;
+  flex: none;
+  width: calc(var(--ruler) * var(--minutes) / 15);
+  height: 1.3em;
+  margin-right: 0.8em;
+  background: linear-gradient(90deg, currentColor 1px, transparent 0) 0 / calc(100% / var(--lines))
+    100%;
+}
+.dotnet-run {
+  --minutes: 15.4;
+  --run-time: 1.5s;
+}
+.rust-run {
+  --minutes: 3.8;
+  --run-time: 0.38s;
+}

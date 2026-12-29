@@ -1,0 +1,15 @@
+#dinotis .chapter {
+  text-align: center;
+  padding: 1vw 20% 8vw;
+  --reach: 1.7;
+}
+#dinotis h2 {
+  font-size: 7.8vw;
+}
+#dinotis .story,
+#dinotis summary {
+  margin-inline: auto;
+}
+#dinotis .story > p {
+  text-wrap: balance;
+}

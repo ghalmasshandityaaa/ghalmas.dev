@@ -1,0 +1,38 @@
+---
+import { PLATE_DESCRIPTIONS } from '../constants/plate-descriptions.constant';
+import { PLATES } from '../constants/plates.constant';
+import { MarketEngine } from '../enums/market-engine.enum';
+import type { PlateName } from '../enums/plate-name.enum';
+import { isMarketPlate } from '../lib/plates/is-market-plate';
+
+interface Props {
+  name: PlateName;
+}
+
+const { name } = Astro.props;
+const { height, draw } = PLATES[name];
+const description = PLATE_DESCRIPTIONS[name];
+const mixes = isMarketPlate(name) ? [MarketEngine.DotNet, MarketEngine.Rust] : [0];
+const drawings = mixes.map((mix) => draw(0.5, mix));
+---
+
+<div class:list={['engraving', name]} style={`--plate-ratio: 1000 / ${height}`}>
+  <svg
+    viewBox={`0 0 1000 ${height}`}
+    preserveAspectRatio="none"
+    data-engraving={name}
+    role={description ? 'img' : undefined}
+    aria-label={description}
+    aria-hidden={!description || undefined}
+  >
+    {drawings.map(({ ink, dots, thread, bead }) => (
+      <g>
+        <path d={ink} />
+        <path class="dots" d={dots} />
+        <path class="thread" d={thread} />
+        <path class="bead" d={bead} />
+      </g>
+    ))}
+    <path class="bead rider"></path>
+  </svg>
+</div>

@@ -1,0 +1,15 @@
+/* 37.6 + 60 × .94 = 94% entry, 37.6 + 60 × .5 = 67.6% exit. */
+.workday {
+  width: 60%;
+  margin-left: 37.6%;
+}
+#greatday .lead {
+  min-height: 13vw;
+  --reach: 2;
+}
+#greatday .chapter {
+  padding: 7vw 63% 2em 6%;
+}
+#greatday h2 {
+  font-size: 5.48vw;
+}

@@ -1,0 +1,13 @@
+@media (max-width: 32rem) {
+  .journey {
+    --ink-line: 0.66px;
+    --small: 0.9375rem;
+    --node: 4.4px;
+  }
+  #phillip fieldset {
+    --lines: 15;
+  }
+  .chapter .story {
+    line-height: 1.47;
+  }
+}

@@ -1,0 +1,21 @@
+---
+import AizenChapter from './chapters/AizenChapter.astro';
+import DinotisChapter from './chapters/DinotisChapter.astro';
+import GreatDayChapter from './chapters/GreatDayChapter.astro';
+import NriChapter from './chapters/NriChapter.astro';
+import PhillipChapter from './chapters/PhillipChapter.astro';
+import '@shared/styles/take-position.css';
+import '../styles/journey.css';
+---
+
+<div class="journey">
+  <PhillipChapter />
+  <AizenChapter />
+  <NriChapter />
+  <DinotisChapter />
+  <GreatDayChapter />
+</div>
+
+<script>
+  import '../client/journey-motion';
+</script>

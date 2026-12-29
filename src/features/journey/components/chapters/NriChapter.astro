@@ -1,0 +1,23 @@
+---
+import { JobId } from '@features/career/enums/job-id.enum';
+import { getJob } from '@features/career/lib/get-job';
+import Scope from '@features/scope/components/Scope.astro';
+import { scopeLayers } from '@features/scope/data/scope-layers';
+import { PlateName } from '../../enums/plate-name.enum';
+import ChapterHeader from '../ChapterHeader.astro';
+import ChapterSection from '../ChapterSection.astro';
+import ChapterStory from '../ChapterStory.astro';
+import Engraving from '../Engraving.astro';
+
+const job = getJob(JobId.Nri);
+---
+
+<ChapterSection job={job}>
+  <div class="chapter">
+    <Engraving name={PlateName.Lead} />
+    <ChapterHeader job={job} />
+    {/* The Scope drawing already tells one NRI note per layer. */}
+    <ChapterStory job={job} notes={job.notes.slice(scopeLayers.length)} />
+  </div>
+  <Scope />
+</ChapterSection>

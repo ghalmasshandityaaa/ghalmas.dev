@@ -1,0 +1,1 @@
+export const MARKET_TRANSITION_MS = 900;

@@ -1,0 +1,31 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 35%) {
+    /* The headings settle before they reach the reading area. */
+    .journey .chapter header h2,
+    .chapter header p {
+      animation: take-position auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
+      transform-origin: left center;
+    }
+    #phillip h2 {
+      --approach: translateX(13%) skewX(-8deg) scaleX(0.78);
+    }
+    #aizen h2 {
+      --approach: translateX(14%) rotate(-5deg) scale(0.8);
+    }
+    #nri h2 {
+      --approach: translateY(-0.2em) scale(0.73, 0.86);
+    }
+    #dinotis .chapter header h2 {
+      --approach: scale(1.2, 0.94);
+      transform-origin: center;
+    }
+    #greatday h2 {
+      --approach: rotate(-7deg) scale(0.88);
+    }
+    .chapter header p {
+      --approach: translateY(0.85em);
+    }
+  }
+}

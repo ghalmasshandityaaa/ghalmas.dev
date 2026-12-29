@@ -1,0 +1,26 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The thread takes 0.1s for each minute, so the engines race at their true ratio. */
+  #phillip label:has(:checked) i::before {
+    transition: transform var(--run-time) linear;
+  }
+  #phillip label:has(:checked) i::after {
+    transition:
+      transform 0.3s var(--settle) var(--run-time),
+      background-color 0s var(--run-time);
+  }
+  .market-chart p {
+    animation: arrive-caption 0.9s var(--settle);
+  }
+  @keyframes arrive-caption {
+    from {
+      transform: translateX(var(--from));
+      opacity: 0;
+    }
+  }
+  .with-dotnet {
+    --from: 6em;
+  }
+  .with-rust {
+    --from: -6em;
+  }
+}

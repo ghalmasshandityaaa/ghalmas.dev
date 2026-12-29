@@ -1,0 +1,17 @@
+---
+import type { Job } from '@features/career/interfaces/job.interface';
+import EngineeringNotes from './EngineeringNotes.astro';
+
+interface Props {
+  job: Job;
+  /** Defaults to every note of the job. */
+  notes?: Job['notes'];
+}
+
+const { job, notes = job.notes } = Astro.props;
+---
+
+<div class="story">
+  <p>{job.story}</p>
+  <EngineeringNotes name={job.name} notes={notes} />
+</div>

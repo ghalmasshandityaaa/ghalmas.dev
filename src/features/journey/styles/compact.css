@@ -1,0 +1,92 @@
+@media (max-width: 55rem) {
+  .journey {
+    --ink-line: 0.76px;
+    --wire: 1.4px;
+  }
+  .journey h2,
+  #nri h2,
+  #greatday h2 {
+    font-size: clamp(2.5rem, 9vw, 4.5rem);
+  }
+  .chapter .story {
+    margin-top: 1.25em;
+  }
+  .chapter header p {
+    margin-top: 0.72em;
+  }
+  .market,
+  .finish {
+    display: none;
+  }
+  .market-narrow,
+  .coda {
+    display: block;
+  }
+  #phillip {
+    --rise: 0rem;
+  }
+  #aizen .lead,
+  #greatday .lead,
+  #nri .chapter,
+  #dinotis .chapter {
+    --reach: 1;
+  }
+  .turn {
+    flex: none;
+    height: clamp(5rem, 22vw, 10rem);
+  }
+  .feed {
+    display: block;
+    position: relative;
+    flex: 1;
+  }
+  #phillip .chapter {
+    padding: clamp(6rem, 25vw, 11.5rem) 18% 0 var(--gutter);
+  }
+
+  #aizen .drawing-column,
+  #greatday .drawing-column {
+    display: contents;
+  }
+  .wheel {
+    width: 88%;
+    grid-area: 1 / 1;
+  }
+  #aizen .chapter,
+  #aizen .lead {
+    grid-area: 2 / 1;
+  }
+  #aizen .chapter,
+  #nri .chapter {
+    display: block;
+    padding: 3rem 6% 1rem 16%;
+  }
+  #nri .chapter {
+    padding-block: 5rem 2.5rem;
+  }
+  #nri .story {
+    margin-top: 1.25em;
+  }
+  .conversation svg {
+    aspect-ratio: 1.52;
+  }
+  #dinotis .chapter {
+    padding: 2rem 16% 12vw;
+  }
+  #dinotis h2 {
+    font-size: clamp(3.25rem, 14vw, 5.5rem);
+  }
+  #greatday .chapter {
+    padding: 3.5rem 16% 1rem var(--gutter);
+  }
+  #greatday .lead {
+    grid-area: 1 / 1;
+  }
+  .workday {
+    width: 100%;
+    margin: 0;
+  }
+  .coda svg {
+    aspect-ratio: 3;
+  }
+}
