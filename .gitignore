@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.taste-skill/
+captures/
+screenshots/
+.env
+.env.*
+/*.pdf
+*:Zone.Identifier
