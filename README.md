@@ -512,6 +512,15 @@ bun run preview
 
 Lalu unggah **isi folder `dist/` saja** ke static host apa pun (web server biasa, object storage, atau layanan static hosting).
 
+Untuk Cloudflare Workers, `wrangler.jsonc` menyajikan `dist/` sebagai static assets. Atur build di dashboard Cloudflare:
+
+- Root directory: `/`
+- Build command: `bun run build`
+- Deploy command: `bunx wrangler deploy`
+- Environment variable: `NODE_VERSION=22.23.4`, `BUN_VERSION=1.4.5`, dan `SITE_URL=https://domain-kamu.example`
+
+Deploy manual dari mesin lokal: `bun run build` lalu `bun run deploy` (setelah `bunx wrangler login`).
+
 - Sajikan di root domain. Tautan internal memakai path absolut (`/`, `/cv/`, `/favicon.svg`) dan konfigurasi tidak menetapkan `base`.
 - Host harus menyajikan `index.html` untuk direktori, agar `/cv/` terbuka.
 - File di `dist/_astro/` memiliki nama ber-hash sehingga aman di-cache lama. File HTML sebaiknya selalu divalidasi ulang.
