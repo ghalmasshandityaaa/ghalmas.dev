@@ -1,79 +1,31 @@
 ---
 import '@fontsource-variable/instrument-sans/wght.css';
-import fontUrl from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
-import '../styles/global.css';
-import { jobs } from '../data/career';
+import '@shared/styles/tokens.css';
+import '@shared/styles/base.css';
+import { MAIN_CONTENT_ID } from '@features/layout/constants/main-content-id.constant';
+import type { PageMeta } from '@features/layout/interfaces/page-meta.interface';
+import SeoHead from '@features/layout/components/SeoHead.astro';
+import SkipLink from '@features/layout/components/SkipLink.astro';
+import SiteHeader from '@features/navigation/components/SiteHeader.astro';
+import '@shared/styles/link-underline.css';
+import '@shared/styles/link-motion.css';
+import '@shared/styles/print.css';
 
-interface Props {
-  title: string;
-  description: string;
-}
+type Props = PageMeta;
 
 const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const onCV = /^\/cv\/?$/.test(Astro.url.pathname);
 ---
 
 <!doctype html>
 <html lang="en" id="top">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content="Ghalmas Agung" />
-    <meta name="theme-color" content="#faf9f5" />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="font" type="font/woff2" href={fontUrl} crossorigin="anonymous" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical.href} />
-    <meta property="og:site_name" content="ghalmas.dev" />
+    <SeoHead title={title} description={description} />
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header">
-      <nav aria-label="Main">
-        {onCV && <a href="/" rel="home">Home</a>}
-        <details id="work-index">
-          <summary>
-            Work
-            <svg width="12" height="7" viewBox="0 0 12 7" aria-hidden="true">
-              <path d="m1 1 5 5 5-5" />
-            </svg>
-          </summary>
-          <ul>
-            {jobs.slice(0, 5).map(({ id, name }) => <li><a href={`/#${id}`}>{name}</a></li>)}
-          </ul>
-        </details>
-        <a href="/cv/" aria-current={onCV ? 'page' : undefined}>CV</a>
-        <a href="/#contact">
-          Contact
-          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-            <path d="M2 12 12 2M2 2h10v10" />
-          </svg>
-        </a>
-      </nav>
-    </header>
-    <div id="content"><slot /></div>
-    <script>
-      const work = document.querySelector<HTMLDetailsElement>('#work-index')!;
-      const close = () => { work.open = false; };
-      const dismissOutside = ({ target }: Event) => {
-        if (work.open && target instanceof Node && !work.contains(target)) close();
-      };
-      document.addEventListener('click', dismissOutside);
-      document.addEventListener('focusin', dismissOutside);
-      work.querySelector('ul')!.addEventListener('click', close);
-      window.addEventListener('hashchange', close);
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && work.open) {
-          close();
-          work.querySelector('summary')!.focus();
-        }
-      });
-    </script>
+    <SkipLink />
+    <SiteHeader />
+    <div id={MAIN_CONTENT_ID}>
+      <slot />
+    </div>
   </body>
 </html>
