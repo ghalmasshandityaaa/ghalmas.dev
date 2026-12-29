@@ -1,0 +1,12 @@
+---
+interface Props {
+  /** Position across the block, in thousandths. */
+  x: number;
+}
+
+const { x } = Astro.props;
+---
+
+<svg class="run" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path class="thread" d={`M${x} 0V1000`}></path>
+</svg>

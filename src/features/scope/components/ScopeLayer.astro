@@ -1,0 +1,32 @@
+---
+import type { Note } from '@features/career/interfaces/note.interface';
+import { INITIAL_DISCIPLINE } from '../constants/initial-discipline.constant';
+import type { ScopeLayer } from '../interfaces/scope-layer.interface';
+
+interface Props {
+  layer: ScopeLayer;
+  note: Note;
+}
+
+const {
+  layer: { discipline, name },
+  note,
+} = Astro.props;
+---
+
+<label class="layer" style={`--row: ${discipline + 1}`}>
+  <input
+    type="radio"
+    name="nri-scope"
+    value={discipline}
+    checked={discipline === INITIAL_DISCIPLINE}
+    aria-labelledby={`scope-name-${discipline}`}
+    aria-describedby={`scope-example-${discipline}`}
+  />
+  <span class="discipline" id={`scope-name-${discipline}`}>
+    {name}
+  </span>
+  <span class="example" id={`scope-example-${discipline}`}>
+    <strong>{note.title}.</strong> {note.body}
+  </span>
+</label>

@@ -1,0 +1,79 @@
+.scope .layers,
+.scope .layer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1em minmax(0, 1fr);
+  column-gap: 1.35em;
+}
+.scope .layer {
+  grid-column: 1 / -1;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: 0.5em;
+  cursor: pointer;
+}
+.scope .layer input {
+  grid-area: 1 / 2;
+  position: relative;
+  appearance: none;
+  margin: 0;
+  width: 1em;
+  height: 1em;
+  font: inherit;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.scope .layer input:checked {
+  border-color: var(--red);
+  background: var(--red);
+  box-shadow: 0 0 0 0.25em var(--paper);
+}
+.scope .discipline {
+  grid-area: 1 / 1;
+  text-align: right;
+  text-wrap: balance;
+  font-size: clamp(1.35rem, 2.2vw, 2.6rem);
+  font-weight: 540;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.scope .layer:hover .discipline,
+.scope .layer input:focus-visible + .discipline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.scope .example {
+  grid-area: 1 / 3;
+  max-width: 62ch;
+  text-wrap: pretty;
+  line-height: 1.42;
+}
+.scope .example strong {
+  font-weight: 630;
+}
+@media (scripting: enabled) {
+  .scope .layer input:not(:checked) ~ span {
+    color: color-mix(in srgb, var(--ink) 64%, var(--paper));
+  }
+}
+@media (scripting: none) {
+  .scope .layer {
+    cursor: auto;
+  }
+  .scope .layer input {
+    visibility: hidden;
+  }
+}
+@media (max-width: 55rem) {
+  .scope .discipline {
+    font-size: clamp(1.0625rem, 4.4vw, 1.6rem);
+    letter-spacing: -0.035em;
+  }
+}
+@media (forced-colors: active) {
+  .scope .layer input {
+    appearance: auto;
+  }
+}

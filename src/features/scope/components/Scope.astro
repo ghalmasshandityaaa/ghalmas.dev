@@ -1,0 +1,45 @@
+---
+import { JobId } from '@features/career/enums/job-id.enum';
+import { getJob } from '@features/career/lib/get-job';
+import { at } from '@shared/lib/at';
+import { FRAME_KEYS } from '../constants/frame-keys.constant';
+import { INITIAL_DISCIPLINE } from '../constants/initial-discipline.constant';
+import { RESTING_POSE } from '../constants/resting-pose.constant';
+import { scopeLayers } from '../data/scope-layers';
+import { scopeFrame } from '../lib/scope-frame';
+import ScopeLayer from './ScopeLayer.astro';
+import ThreadRun from './ThreadRun.astro';
+import '../styles/scope-layout.css';
+import '../styles/scope-layers.css';
+import '../styles/scope-pinned.css';
+
+const { notes } = getJob(JobId.Nri);
+const height = 480;
+const frame = scopeFrame({ morph: INITIAL_DISCIPLINE, height, bottom: height, ...RESTING_POSE });
+---
+
+<div class="scope">
+  <div class="stage">
+    <svg
+      class="drawing"
+      viewBox={`0 0 1000 ${height}`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      {FRAME_KEYS.map((key) => (
+        <path class={key} d={frame[key]} />
+      ))}
+    </svg>
+    <ThreadRun x={60} />
+    <div class="layers" role="radiogroup" aria-label="Explore my work at NRI">
+      <ThreadRun x={500} />
+      {scopeLayers.map((layer) => (
+        <ScopeLayer layer={layer} note={at(notes, layer.discipline)} />
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../client/init-scope';
+</script>
