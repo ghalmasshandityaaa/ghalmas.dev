@@ -1,0 +1,25 @@
+---
+import { jobs } from '@features/career/data/jobs';
+import { WORK_MENU_JOB_COUNT } from '../constants/work-menu-job-count.constant';
+import '../styles/work-menu.css';
+---
+
+<details id="work-index">
+  <summary>
+    Work
+    <svg width="12" height="7" viewBox="0 0 12 7" aria-hidden="true">
+      <path d="m1 1 5 5 5-5"></path>
+    </svg>
+  </summary>
+  <ul>
+    {jobs.slice(0, WORK_MENU_JOB_COUNT).map(({ id, name }) => (
+      <li>
+        <a href={`/#${id}`}>{name}</a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  import '../client/work-menu';
+</script>

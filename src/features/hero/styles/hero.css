@@ -1,0 +1,17 @@
+[data-hero] {
+  --opening: 45svh;
+  position: relative;
+  display: grid;
+  grid-template-rows:
+    minmax(calc(var(--opening) - var(--header-height)), auto)
+    minmax(min(15rem, 50svh), 1fr);
+  min-height: calc(100svh - var(--header-height));
+}
+[data-overture] {
+  position: relative;
+}
+@media (max-width: 760px) {
+  [data-hero] {
+    --opening: 44svh;
+  }
+}

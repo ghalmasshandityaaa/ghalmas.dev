@@ -1,0 +1,17 @@
+---
+import CvEducation from './CvEducation.astro';
+import CvExperience from './CvExperience.astro';
+import CvHeader from './CvHeader.astro';
+// Cascade order; print overrides come last.
+import '../styles/cv-typography.css';
+import '../styles/cv-grid.css';
+import '../styles/cv-header.css';
+import '../styles/cv-entry.css';
+import '../styles/cv-print.css';
+---
+
+<main>
+  <CvHeader />
+  <CvExperience />
+  <CvEducation />
+</main>

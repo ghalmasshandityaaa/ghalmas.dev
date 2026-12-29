@@ -1,0 +1,51 @@
+---
+import type { Composition } from '../interfaces/composition.interface';
+import { drawOverture } from '../lib/draw-overture';
+
+interface Props {
+  composition: Composition;
+}
+
+const { composition } = Astro.props;
+const { width, height } = composition;
+const { wires, pins, thread, node } = drawOverture(composition);
+---
+
+<svg
+  data-engraving
+  viewBox={`0 0 ${width} ${height}`}
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  fill="none"
+>
+  {/* Keep in `PathLayer` order: the client addresses the paths by index. */}
+  <path d={wires}></path>
+  <path class="pin" d={pins}></path>
+  <path class="lead" d={thread}></path>
+  <path class="pin lead" d={node}></path>
+</svg>
+
+<style>
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: var(--ink);
+    stroke-width: clamp(0.85px, 0.08vw, 1.35px);
+  }
+  path {
+    vector-effect: non-scaling-stroke;
+  }
+  .lead {
+    stroke: var(--red);
+    stroke-width: 2px;
+  }
+  .pin {
+    stroke-linecap: round;
+    stroke-width: clamp(8px, 0.8vw, 14px);
+  }
+  .pin.lead {
+    stroke-width: clamp(16px, 1.5vw, 26px);
+  }
+</style>

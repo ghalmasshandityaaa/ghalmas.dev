@@ -1,0 +1,6 @@
+/* Each element sets --approach: the pose it settles from. */
+@keyframes take-position {
+  from {
+    transform: var(--approach);
+  }
+}

@@ -1,0 +1,24 @@
+main .row {
+  display: grid;
+  grid-template-columns: 27% minmax(0, 1fr);
+  gap: 5%;
+  align-items: baseline;
+}
+main article + article {
+  margin-top: 3.4em;
+}
+main .dates {
+  font-variant-numeric: tabular-nums;
+}
+@media screen and (max-width: 46rem) {
+  main .row {
+    grid-template-columns: 1fr;
+    gap: 0.6em;
+  }
+  main header .row {
+    gap: 1.5em;
+  }
+  main .dates {
+    font-size: 0.94em;
+  }
+}

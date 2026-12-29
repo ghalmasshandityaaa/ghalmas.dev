@@ -1,0 +1,29 @@
+/* Every CV rule is rooted at main so it never reaches the shared site header. */
+main {
+  max-width: 65rem;
+  margin: clamp(3rem, 7vw, 7rem) auto 8rem;
+  width: calc(100% - 2 * var(--gutter));
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.5;
+}
+main h1,
+main h2,
+main h3 {
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+main h1 {
+  font-size: clamp(2.3rem, 8vw, 6.5rem);
+  margin-bottom: 0.55em;
+}
+main h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin: 1.8em 0 0.95em;
+}
+main h3 {
+  font-size: 1.55em;
+  margin-bottom: 0.25em;
+  letter-spacing: -0.025em;
+}

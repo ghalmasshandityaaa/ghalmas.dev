@@ -1,0 +1,29 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 35%) {
+    #contact {
+      view-timeline-name: --closing;
+    }
+    .thread-end,
+    #contact h2,
+    .profiles a {
+      animation: take-position auto ease-out both;
+      animation-timeline: --closing;
+    }
+    .thread-end {
+      --approach: scaleY(0.55);
+      transform-origin: top;
+      animation-range: cover 0% cover 25%;
+    }
+    #contact h2 {
+      --approach: translateY(-0.2em) scale(0.7);
+      animation-range: cover 17% cover 45%;
+    }
+    .profiles a {
+      --approach: translateX(max(-6vw, -6rem));
+      animation-range: cover 26% cover 48%;
+    }
+    .profiles a:last-child {
+      --approach: translateX(min(6vw, 6rem));
+    }
+  }
+}

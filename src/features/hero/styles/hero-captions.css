@@ -1,0 +1,5 @@
+.hero-ends {
+  position: absolute;
+  inset: auto var(--gutter) max(1rem, 2.5svh);
+  pointer-events: none;
+}

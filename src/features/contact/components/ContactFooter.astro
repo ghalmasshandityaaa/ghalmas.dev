@@ -1,0 +1,16 @@
+---
+import FooterEnds from './FooterEnds.astro';
+import ProfileList from './ProfileList.astro';
+import '@shared/styles/display-heading.css';
+import '../styles/contact.css';
+import '../styles/thread-end.css';
+import '@shared/styles/take-position.css';
+import '../styles/contact-motion.css';
+---
+
+<footer id="contact" aria-labelledby="contact-title">
+  <div class="thread-end" aria-hidden="true"></div>
+  <h2 id="contact-title">Contact</h2>
+  <ProfileList />
+  <FooterEnds />
+</footer>

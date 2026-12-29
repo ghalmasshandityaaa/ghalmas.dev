@@ -1,0 +1,11 @@
+---
+import { jobs } from '@features/career/data/jobs';
+import ExperienceEntry from './ExperienceEntry.astro';
+---
+
+<section aria-labelledby="experience">
+  <h2 id="experience">Experience</h2>
+  {jobs.map((job) => (
+    <ExperienceEntry job={job} />
+  ))}
+</section>

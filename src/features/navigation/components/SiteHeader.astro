@@ -1,0 +1,27 @@
+---
+import { CV_PATH } from '../constants/cv-path.constant';
+import WorkMenu from './WorkMenu.astro';
+import '../styles/site-header.css';
+
+const onCV = /^\/cv\/?$/.test(Astro.url.pathname);
+---
+
+<header class="site-header">
+  <nav aria-label="Main">
+    {onCV && (
+      <a href="/" rel="home">
+        Home
+      </a>
+    )}
+    <WorkMenu />
+    <a href={CV_PATH} aria-current={onCV ? 'page' : undefined}>
+      CV
+    </a>
+    <a href="/#contact">
+      Contact
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <path d="M2 12 12 2M2 2h10v10"></path>
+      </svg>
+    </a>
+  </nav>
+</header>

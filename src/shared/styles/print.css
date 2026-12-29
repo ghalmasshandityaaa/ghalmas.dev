@@ -1,0 +1,10 @@
+/* Import after the chrome styles: these overrides rely on source order. */
+@media print {
+  :root {
+    background: white;
+  }
+  .site-header,
+  .skip-link {
+    display: none;
+  }
+}

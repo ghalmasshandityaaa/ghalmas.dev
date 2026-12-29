@@ -1,0 +1,80 @@
+@page {
+  margin: 14mm 16mm;
+}
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  body > header,
+  main button {
+    display: none;
+  }
+  main {
+    margin: 0;
+    width: auto;
+    font-size: 9.5pt;
+    line-height: 1.3;
+  }
+  main h1 {
+    font-size: 25pt;
+    margin-bottom: 6pt;
+  }
+  main h2 {
+    font-size: 16pt;
+    margin: 12pt 0 7pt;
+    break-after: avoid;
+  }
+  main h3 {
+    font-size: 12pt;
+    margin: 0;
+  }
+  main .row,
+  main .actions {
+    display: block;
+  }
+  main .profile,
+  main .actions {
+    font-size: 1em;
+    margin-top: 4pt;
+  }
+  main header .role,
+  main header .role + p {
+    display: inline;
+  }
+  main header .role::after {
+    content: ' · ';
+  }
+  main a {
+    display: block;
+    text-decoration: none;
+    padding: 0;
+  }
+  main a::after {
+    content: ': ' attr(href);
+  }
+  main article {
+    break-inside: avoid;
+  }
+  main article + article {
+    margin-top: 11pt;
+  }
+  main .dates {
+    float: right;
+  }
+  main article .role {
+    margin-bottom: 3pt;
+  }
+  main .teaching,
+  main ul,
+  main li + li {
+    margin-top: 3pt;
+  }
+  main li::marker {
+    color: black;
+  }
+  main #dinotis {
+    break-before: page;
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,9 @@
+/* The two page-sized headings. Import before the feature rules that resize them. */
+.intro h1,
+#contact h2 {
+  font-size: min(9.94vw, 17.7svh);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  padding-right: 0.065em;
+  font-weight: 465;
+}

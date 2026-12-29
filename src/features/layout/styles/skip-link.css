@@ -1,0 +1,11 @@
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  left: var(--gutter);
+  top: 1rem;
+  padding: 0.5rem;
+  background: var(--paper);
+}
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}

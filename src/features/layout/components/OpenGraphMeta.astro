@@ -1,0 +1,16 @@
+---
+import { SITE_NAME } from '../constants/site-name.constant';
+import type { PageMeta } from '../interfaces/page-meta.interface';
+
+interface Props extends PageMeta {
+  readonly url: URL;
+}
+
+const { title, description, url } = Astro.props;
+---
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url.href} />
+<meta property="og:site_name" content={SITE_NAME} />

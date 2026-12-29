@@ -1,0 +1,25 @@
+---
+import fontUrl from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import { AUTHOR_NAME } from '../constants/author-name.constant';
+import { THEME_COLOR } from '../constants/theme-color.constant';
+import type { PageMeta } from '../interfaces/page-meta.interface';
+import OpenGraphMeta from './OpenGraphMeta.astro';
+
+type Props = PageMeta;
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={AUTHOR_NAME} />
+<meta name="theme-color" content={THEME_COLOR} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" as="font" type="font/woff2" href={fontUrl} crossorigin="anonymous" />
+<OpenGraphMeta title={title} description={description} url={canonical} />

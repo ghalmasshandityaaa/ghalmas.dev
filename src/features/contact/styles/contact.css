@@ -1,0 +1,10 @@
+#contact {
+  display: grid;
+  grid-template-rows: 1fr auto auto 1fr;
+  min-height: 100svh;
+  text-align: center;
+  padding-inline: var(--gutter);
+}
+#contact h2 {
+  font-size: min(17vw, 19svh);
+}

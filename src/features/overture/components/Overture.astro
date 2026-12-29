@@ -1,0 +1,13 @@
+---
+import { COMPOSITIONS } from '../constants/compositions.constant';
+import '../styles/overture-stage.css';
+import OvertureEngraving from './OvertureEngraving.astro';
+---
+
+{COMPOSITIONS.map((composition) => (
+  <OvertureEngraving composition={composition} />
+))}
+
+<script>
+  import '../client/overture';
+</script>

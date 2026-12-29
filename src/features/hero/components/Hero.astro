@@ -1,0 +1,21 @@
+---
+import Overture from '@features/overture/components/Overture.astro';
+import HeroIntro from './HeroIntro.astro';
+import LocalPlace from './LocalPlace.astro';
+import ScrollHint from './ScrollHint.astro';
+import '@shared/styles/page-ends.css';
+import '../styles/hero.css';
+import '../styles/hero-captions.css';
+import '../styles/hero-motion.css';
+---
+
+<section data-hero aria-labelledby="name">
+  <HeroIntro />
+  <div data-overture>
+    <Overture />
+  </div>
+  <div class="hero-ends">
+    <ScrollHint />
+    <LocalPlace />
+  </div>
+</section>

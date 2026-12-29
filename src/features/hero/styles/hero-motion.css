@@ -1,0 +1,35 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) and (animation-range: 0px 30svh) {
+    .intro h1 > span,
+    .intro p {
+      animation: lift-name auto linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 30svh;
+      transform-origin: 12% 50%;
+    }
+    .intro h1 > span:last-child {
+      transform-origin: 88% 50%;
+      animation-name: lift-surname;
+    }
+    .intro p {
+      transform-origin: center;
+      animation-name: lift-role;
+      animation-range-end: 40svh;
+    }
+    @keyframes lift-name {
+      to {
+        transform: translateY(-0.36em) rotate(-4deg) scale(0.72);
+      }
+    }
+    @keyframes lift-surname {
+      to {
+        transform: translateY(-0.1em) rotate(3deg) scale(0.8);
+      }
+    }
+    @keyframes lift-role {
+      to {
+        transform: translateY(-4svh) scale(0.9);
+      }
+    }
+  }
+}

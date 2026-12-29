@@ -1,0 +1,18 @@
+---
+import type { Education } from '../interfaces/education.interface';
+
+interface Props {
+  readonly entry: Education;
+}
+
+const { school, dates, degree, teaching } = Astro.props.entry;
+---
+
+<article class="row">
+  <p class="dates">{dates}</p>
+  <div>
+    <h3>{school}</h3>
+    <p>{degree}</p>
+    {teaching && <p class="teaching">{teaching}</p>}
+  </div>
+</article>

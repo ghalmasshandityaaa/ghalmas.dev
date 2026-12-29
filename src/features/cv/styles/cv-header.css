@@ -1,0 +1,25 @@
+main .profile {
+  font-size: 1.18em;
+  line-height: 1.4;
+}
+main .actions {
+  display: flex;
+  gap: 0 1.45em;
+  flex-wrap: wrap;
+  margin-top: 1em;
+}
+main button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+main button,
+main a {
+  padding: 0.6em 0;
+  text-decoration: underline var(--red);
+  text-underline-offset: 0.22em;
+}
+main button:hover,
+main a:hover {
+  text-decoration-thickness: 2px;
+}

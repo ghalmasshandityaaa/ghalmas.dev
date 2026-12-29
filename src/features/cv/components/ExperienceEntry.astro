@@ -1,0 +1,27 @@
+---
+import type { Job } from '@features/career/interfaces/job.interface';
+
+interface Props {
+  readonly job: Job;
+}
+
+const { id, dates, employer, role, story, notes } = Astro.props.job;
+---
+
+<article class="row" id={id}>
+  <p class="dates">{dates}</p>
+  <div>
+    <h3>{employer}</h3>
+    <p class="role">{role}</p>
+    <p>{story}</p>
+    {notes.length > 0 && (
+      <ul>
+        {notes.map(({ title, body }) => (
+          <li>
+            <strong>{title}.</strong> {body}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</article>

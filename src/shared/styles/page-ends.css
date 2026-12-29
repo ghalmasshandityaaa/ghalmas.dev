@@ -1,0 +1,19 @@
+.hero-ends,
+.footer-ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.9375rem, 1.15vw, 1.25rem);
+  font-weight: 480;
+  letter-spacing: -0.015em;
+}
+@media (max-width: 760px) {
+  .hero-ends,
+  .footer-ends {
+    font-size: 0.875rem;
+  }
+  .hero-ends a svg,
+  .footer-ends svg {
+    width: 13px;
+  }
+}

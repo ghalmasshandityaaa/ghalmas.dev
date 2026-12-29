@@ -1,0 +1,16 @@
+[data-overture] {
+  container-type: size;
+  pointer-events: none;
+}
+/* The wide engraving comes first; the tall one replaces it on narrow stages. */
+[data-overture] > svg + svg {
+  display: none;
+}
+@container (max-aspect-ratio: 3 / 2) {
+  [data-overture] > svg {
+    display: none;
+  }
+  [data-overture] > svg + svg {
+    display: block;
+  }
+}

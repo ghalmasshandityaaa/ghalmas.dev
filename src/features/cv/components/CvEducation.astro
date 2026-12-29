@@ -1,0 +1,11 @@
+---
+import { education } from '../data/education';
+import EducationEntry from './EducationEntry.astro';
+---
+
+<section aria-labelledby="education">
+  <h2 id="education">Education</h2>
+  {education.map((entry) => (
+    <EducationEntry entry={entry} />
+  ))}
+</section>

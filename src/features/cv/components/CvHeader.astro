@@ -1,0 +1,27 @@
+---
+import { profileLinks } from '@features/contact/data/profile-links';
+import PrintButton from './PrintButton.astro';
+---
+
+<header>
+  <h1>Ghalmas Shanditya Putra Agung</h1>
+  <div class="row">
+    <div>
+      <p class="role">Senior Backend Engineer</p>
+      <p>Sidoarjo, Indonesia</p>
+    </div>
+    <div>
+      <p class="profile">
+        I’ve spent more than five years building backend systems for trading, payments and
+        enterprise software. At Phillip Sekuritas Indonesia, I work on real-time market data, order
+        processing and trade surveillance.
+      </p>
+      <div class="actions">
+        {profileLinks.map(({ label, href }) => (
+          <a href={href}>{label}</a>
+        ))}
+        <PrintButton />
+      </div>
+    </div>
+  </div>
+</header>

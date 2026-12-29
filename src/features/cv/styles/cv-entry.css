@@ -1,0 +1,20 @@
+main .role,
+main strong {
+  font-weight: 600;
+}
+main article .role {
+  margin-bottom: 0.85em;
+}
+main .teaching,
+main ul {
+  margin: 0.85em 0 0;
+}
+main ul {
+  padding-left: 1.15em;
+}
+main li + li {
+  margin-top: 0.65em;
+}
+main li::marker {
+  color: var(--red);
+}
