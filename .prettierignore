@@ -1,0 +1,2 @@
+# .gitignore entries are ignored by Prettier too.
+bun.lock

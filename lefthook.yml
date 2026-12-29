@@ -1,0 +1,32 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: private-files
+      # Exits non-zero, listing the paths, when a private file is staged.
+      run: git diff --cached --name-only --exit-code --diff-filter=d -- ':(icase)*.pdf' '*:Zone.Identifier' '.env*' '*/.env*'
+    # Sequential: both read the same staged files and Prettier rewrites them.
+    - name: format-then-lint
+      group:
+        piped: true
+        jobs:
+          - name: format
+            run: bunx prettier --write --ignore-unknown {staged_files}
+            stage_fixed: true
+          - name: lint
+            glob: '*.{js,ts,astro}'
+            run: bunx eslint {staged_files}
+    - name: check
+      run: bun run check
+    - name: test
+      run: bun test
+
+# check, test and build read the working tree, so it must match what is pushed.
+pre-push:
+  piped: true
+  jobs:
+    - name: clean-tree
+      run: test -z "$(git status --porcelain)"
+    - name: validate
+      run: bun run validate
+    - name: build
+      run: bun run build
