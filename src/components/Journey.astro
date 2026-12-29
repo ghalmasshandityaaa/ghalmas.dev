@@ -1,0 +1,70 @@
+---
+import { jobs } from '../data/career';
+import Engraving from './journey/Engraving.astro';
+import Scope from './journey/Scope.astro';
+import '../styles/journey.css';
+---
+
+<div class="journey">
+  {jobs.slice(0, 5).map(({ id, name, dates, story, notes }) => (
+    <section id={id} aria-labelledby={`${id}-name`}>
+      {id === 'phillip' && (
+        <div class="drawing-column right">
+          <Engraving name="turn" />
+          <Engraving name="curl" />
+          <Engraving name="lead" />
+        </div>
+      )}
+      {id === 'aizen' && (
+        <div class="drawing-column">
+          <Engraving name="wheel" />
+          <Engraving name="lead" />
+        </div>
+      )}
+      {id === 'dinotis' && <Engraving name="conversation" />}
+      <div class="chapter">
+        {id === 'nri' && <Engraving name="lead" />}
+        {id === 'dinotis' && <div class="right"><Engraving name="lead" /></div>}
+        <header>
+          <h2 id={`${id}-name`}>{name}</h2>
+          <p>{dates}</p>
+        </header>
+        <div class="story">
+          <p>{story}</p>
+          <details>
+            <summary aria-label={`Engineering notes for ${name}`}>Engineering notes</summary>
+            {(id === 'nri' ? notes.slice(3) : notes).map(({ title, body }) => (
+              <div class="note">
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            ))}
+          </details>
+        </div>
+        {id === 'phillip' && (
+          <fieldset>
+            <legend>Processing time for 25 million updates. The price signal is illustrative.</legend>
+            <label><input type="radio" name="market" value="0" checked />.NET: over 15 min</label>
+            <label><input type="radio" name="market" value="1" />Rust: under 4 min</label>
+          </fieldset>
+        )}
+      </div>
+      {id === 'phillip' && <Engraving name="market" />}
+      {id === 'nri' && <Scope />}
+      {id === 'greatday' && (
+        <>
+          <div class="drawing-column right">
+            <Engraving name="lead" />
+            <Engraving name="workday" />
+          </div>
+          <Engraving name="finish" />
+          <Engraving name="coda" />
+        </>
+      )}
+    </section>
+  ))}
+</div>
+
+<script>
+  import '../art/journey-motion';
+</script>

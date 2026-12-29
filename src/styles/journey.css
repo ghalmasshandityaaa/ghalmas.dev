@@ -1,0 +1,193 @@
+.journey {
+  --wire: 1.55px;
+  --ink-line: clamp(.78px, .072vw, 1.25px);
+  --node: clamp(6px, .65vw, 12px);
+  --small: clamp(1rem, 1.2vw, 1.375rem);
+  --type: clamp(1.125rem, 1.56vw, 1.95rem);
+  overflow: clip;
+}
+.journey h2 {
+  font-size: 5.8vw;
+  font-weight: 520;
+  line-height: .99;
+  letter-spacing: -.056em;
+  word-spacing: .035em;
+  text-wrap: balance;
+}
+.chapter header p {
+  font-size: var(--small);
+  margin-top: 1rem;
+  letter-spacing: -.024em;
+}
+.chapter .story {
+  font-size: var(--type);
+  max-width: 39ch;
+  line-height: 1.42;
+  letter-spacing: -.028em;
+  margin-top: 1.55em;
+  text-wrap: pretty;
+}
+.chapter details { font-size: var(--small); letter-spacing: -.018em; margin-top: .92em; }
+.chapter summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: .7em;
+  min-height: 2.8rem;
+  font-weight: 560;
+  list-style: none;
+}
+.chapter summary::-webkit-details-marker { display: none; }
+.chapter summary::before {
+  content: '';
+  width: 1.08em;
+  height: 1.08em;
+  background: var(--ink);
+  clip-path: polygon(45% 0,55% 0,55% 45%,100% 45%,100% 55%,55% 55%,55% 100%,45% 100%,45% 55%,0 55%,0 45%,45% 45%);
+}
+.chapter details[open] summary::before { clip-path: inset(45% 0); }
+.chapter summary:hover, #phillip label:hover { text-decoration: underline; text-underline-offset: .24em; }
+.chapter .note { margin: 1.25em 0; line-height: 1.55; text-align: left; }
+.chapter .note h3 { font-size: 1em; font-weight: 630; margin-bottom: .2em; }
+
+.journey svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--ink-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.engraving svg { aspect-ratio: var(--plate-ratio); }
+.journey svg path { vector-effect: non-scaling-stroke; }
+.journey .thread, .journey .bead { stroke: var(--red); stroke-width: var(--wire); }
+.journey .dots { stroke-width: var(--node); }
+.journey .bead { stroke-width: calc(var(--node) * 1.72); }
+#phillip fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(1.25rem, 3vw, 5rem);
+  min-width: 0;
+  margin: 1.4rem 0 .75rem;
+  border: none;
+  padding: .45rem 0 0;
+  font-size: var(--small);
+  letter-spacing: -.03em;
+}
+#phillip legend {
+  width: 100%;
+  padding: 0;
+  font-size: .94em;
+  color: #565651;
+}
+#phillip label {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: .58em;
+  font-weight: 525;
+  cursor: pointer;
+}
+#phillip input {
+  appearance: none;
+  margin: 0;
+  font: inherit;
+  flex: none;
+  width: 1.13em;
+  aspect-ratio: 1;
+  border: 1.25px solid var(--ink);
+  border-radius: 50%;
+  cursor: inherit;
+}
+#phillip input:checked {
+  background: var(--red);
+  box-shadow: inset 0 0 0 .2em var(--paper);
+}
+.market g + g, #phillip:has([value='1']:checked) .market g:first-child { display: none; }
+#phillip:has([value='1']:checked) .market g + g { display: inline; }
+
+/* Only the free end of each drawing stretches when a chapter opens. */
+#phillip, #aizen, #greatday { display: grid; grid-template-columns: minmax(0, 1fr); }
+.chapter { position: relative; }
+.drawing-column, :is(#phillip, #aizen, #greatday) .chapter { grid-area: 1 / 1; }
+.drawing-column { display: flex; flex-direction: column; pointer-events: none; }
+.lead { position: relative; flex: 1; pointer-events: none; }
+.turn svg, .lead svg { position: absolute; inset: 0; height: 100%; }
+.chapter > .lead, .chapter > .right { position: absolute; inset: 0; pointer-events: none; }
+.chapter > .right { display: flex; }
+.right .lead { transform: scaleX(-1); }
+.lead svg > * { transform-origin: 6% 50%; transform: scaleX(var(--reach, 1)); }
+.curl, .coda { display: none; }
+
+#phillip { position: relative; }
+#phillip .drawing-column { position: absolute; inset: 0; grid-area: 1 / 1 / 2 / 2; --reach: 1.5; }
+#phillip .lead, #aizen .lead { min-height: 10vw; }
+#phillip .chapter { padding: clamp(4rem, 7vw, 12rem) 46% 0 8%; }
+.turn { position: relative; height: min(100%, 46vw); }
+
+.wheel { width: 50%; margin-left: 6%; }
+#aizen .chapter { padding: 10vw 6% 3rem 61%; }
+#aizen .lead { --reach: 1.8; }
+
+#nri .chapter {
+  display: grid;
+  grid-template-columns: 43% 54%;
+  justify-content: space-between;
+  padding: clamp(3rem, 5vw, 8rem) 7% clamp(3rem, 5vw, 8rem) 20%;
+  --reach: 1.45;
+}
+#nri h2 { font-size: 6.7vw; }
+#nri .story { margin-top: .35em; }
+
+#dinotis .chapter { text-align: center; padding: 1vw 20% 8vw; --reach: 1.7; }
+#dinotis h2 { font-size: 7.8vw; }
+#dinotis .story, #dinotis summary { margin-inline: auto; }
+#dinotis .story > p { text-wrap: balance; }
+
+/* 37.6 + 60 × .94 = 94% entry, 37.6 + 60 × .5 = 67.6% exit. */
+.workday { width: 60%; margin-left: 37.6%; }
+#greatday .lead { min-height: 13vw; --reach: 2; }
+#greatday .chapter { padding: 7vw 63% 2em 6%; }
+#greatday h2 { font-size: 5.48vw; }
+
+@media (max-width: 55rem) {
+  .journey { --ink-line: .76px; --wire: 1.4px; }
+  .journey h2, #nri h2, #greatday h2 { font-size: clamp(2.5rem, 9vw, 4.5rem); }
+  .chapter .story { margin-top: 1.25em; }
+  .chapter header p { margin-top: .72em; }
+  .turn, .finish { display: none; }
+  .curl, .coda { display: block; }
+  #phillip { --curl: clamp(10rem, 51vw, 24rem); }
+  #phillip .drawing-column, #aizen .lead, #greatday .lead, #nri .chapter, #dinotis .chapter { --reach: 1; }
+  .curl svg { height: var(--curl); }
+  #phillip .chapter { padding: calc(var(--curl) + 1.5rem) 16% 0 var(--gutter); }
+  .market svg { aspect-ratio: 1.56; }
+
+  #aizen .drawing-column, #greatday .drawing-column { display: contents; }
+  .wheel { width: 88%; grid-area: 1 / 1; }
+  #aizen .chapter, #aizen .lead { grid-area: 2 / 1; }
+  #aizen .chapter, #nri .chapter { display: block; padding: 3rem 6% 1rem 16%; }
+  #nri .chapter { padding-block: 5rem 2.5rem; }
+  #nri .story { margin-top: 1.25em; }
+  .conversation svg { aspect-ratio: 1.52; }
+  #dinotis .chapter { padding: 2rem 16% 12vw; }
+  #dinotis h2 { font-size: clamp(3.25rem, 14vw, 5.5rem); }
+  #greatday .chapter { padding: 3.5rem 16% 1rem var(--gutter); }
+  #greatday .lead { grid-area: 1 / 1; }
+  .workday { width: 100%; margin: 0; }
+  .coda svg { aspect-ratio: 3; }
+}
+@media (max-width: 32rem) {
+  .journey { --ink-line: .66px; --small: .9375rem; --node: 4.4px; }
+  #phillip fieldset { gap: 0 1.15rem; }
+  #phillip label { min-height: 2.85rem; }
+  .chapter .story { line-height: 1.47; }
+}
+@media (forced-colors: active) {
+  #phillip input { appearance: auto; }
+}
