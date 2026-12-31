@@ -1,8 +1,8 @@
 ---
 import Layout from '@layouts/Layout.astro';
-import ContactFooter from '@features/contact/components/ContactFooter.astro';
 import Hero from '@features/hero/components/Hero.astro';
-import Journey from '@features/journey/components/Journey.astro';
+import Experience from '@features/journey/components/Experience.astro';
+import Systems from '@features/scope/components/Systems.astro';
 import { AUTHOR_NAME } from '@features/layout/constants/author-name.constant';
 ---
 
@@ -11,8 +11,16 @@ import { AUTHOR_NAME } from '@features/layout/constants/author-name.constant';
   description={`Selected backend engineering work and CV of ${AUTHOR_NAME}, a senior backend engineer based in Jakarta, Indonesia.`}
 >
   <main>
+    <canvas id="flight" hidden aria-hidden="true"></canvas>
     <Hero />
-    <Journey />
+    <Experience />
+    <Systems />
   </main>
-  <ContactFooter />
 </Layout>
+
+<script>
+  import { run } from '@features/flight/run';
+  import { requireElement } from '@shared/dom/require-element';
+
+  run(requireElement<HTMLCanvasElement>('#flight'));
+</script>

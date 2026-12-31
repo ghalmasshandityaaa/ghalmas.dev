@@ -1,0 +1,74 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '@layouts/Layout.astro';
+import Field from '@features/work/components/Field.astro';
+import { studies, type Study } from '@features/work/data/studies';
+import '@features/work/styles/study.css';
+
+export const getStaticPaths = (() =>
+  studies.map((study, index) => ({
+    params: { slug: study.slug },
+    props: { study, next: studies[index + 1] ?? studies[0] },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  study: Study;
+  next: Study;
+}
+
+const { study, next } = Astro.props;
+const { title, lead, job } = study;
+---
+
+<Layout title={`${title} at ${job.name} — Ghalmas Shanditya Putra Agung`} description={lead}>
+  <main class="work-study">
+    <article>
+      <header>
+        <a href="/work/">
+          <svg viewBox="0 0 32 24" aria-hidden="true">
+            <path d="M12 3 3 12l9 9M3 12h26"></path>
+          </svg>
+          All work
+        </a>
+        <h1>{title}</h1>
+        <p>{lead}</p>
+        <p class="work-role">
+          <strong>{job.name}</strong>
+          {job.role}
+          <br />
+          {job.dates}
+        </p>
+      </header>
+      <Field {study} />
+      <div class="work-story">
+        <section>
+          <h2>{study.problemTitle}</h2>
+          <p>{study.constraint}</p>
+        </section>
+        <section>
+          <h2>{study.decisionTitle}</h2>
+          <p>{study.decision}</p>
+        </section>
+        <section class="work-result">
+          <h2>{study.outcome}</h2>
+          <p>{study.result}</p>
+        </section>
+        <section class="work-tools">
+          <h2>Technology</h2>
+          <p>{study.stack}</p>
+        </section>
+      </div>
+    </article>
+    <nav aria-label="More work">
+      <a href={`/work/${next.slug}/`}>
+        <span>Next project · {next.job.name}</span>
+        <span class="work-next">
+          {next.title}
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M4 36 35 5M5 5h30v30"></path>
+          </svg>
+        </span>
+      </a>
+    </nav>
+  </main>
+</Layout>

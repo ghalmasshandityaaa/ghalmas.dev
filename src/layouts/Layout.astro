@@ -2,18 +2,20 @@
 import '@fontsource-variable/instrument-sans/wght.css';
 import '@shared/styles/tokens.css';
 import '@shared/styles/base.css';
+import '@shared/styles/particles.css';
 import { MAIN_CONTENT_ID } from '@features/layout/constants/main-content-id.constant';
 import type { PageMeta } from '@features/layout/interfaces/page-meta.interface';
 import SeoHead from '@features/layout/components/SeoHead.astro';
 import SkipLink from '@features/layout/components/SkipLink.astro';
 import SiteHeader from '@features/navigation/components/SiteHeader.astro';
-import '@shared/styles/link-underline.css';
-import '@shared/styles/link-motion.css';
+import { CV_PATH } from '@features/navigation/constants/cv-path.constant';
+import ContactFooter from '@features/contact/components/ContactFooter.astro';
 import '@shared/styles/print.css';
 
 type Props = PageMeta;
 
 const { title, description } = Astro.props;
+const onCV = Astro.url.pathname.replace(/\/?$/, '/') === CV_PATH;
 ---
 
 <!doctype html>
@@ -24,8 +26,21 @@ const { title, description } = Astro.props;
   <body>
     <SkipLink />
     <SiteHeader />
-    <div id={MAIN_CONTENT_ID}>
+    <div id={MAIN_CONTENT_ID} tabindex="-1">
       <slot />
     </div>
+    {!onCV && <ContactFooter />}
+    <script>
+      import { printParticles } from '@shared/particles/print';
+      import { lettering } from '@shared/particles/lettering';
+
+      if (!document.getElementById('flight')) {
+        await document.fonts.ready;
+        const titles = 'main h1, [data-history] h2, .work-result h2, .site-footer .word';
+        for (const title of document.querySelectorAll<HTMLElement>(titles)) {
+          printParticles(title, lettering);
+        }
+      }
+    </script>
   </body>
 </html>

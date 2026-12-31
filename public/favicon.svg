@@ -1,6 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- A "G" drawn as one stroke that ends in the site's red node. -->
-  <rect width="64" height="64" rx="15" fill="#191917"/>
-  <path d="M44.7 19.3A18 18 0 1 0 50 32H36" fill="none" stroke="#faf9f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="33" cy="32" r="6.5" fill="#ed4525"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <path fill="#f3f2ef" d="M23 2h-3a18 18 0 1 0 18 18v-3H21l-3 6h13.62A12 12 0 1 1 20 8Z"/>
+  <circle fill="#b3ff38" cx="32.5" cy="7.5" r="4.5"/>
 </svg>

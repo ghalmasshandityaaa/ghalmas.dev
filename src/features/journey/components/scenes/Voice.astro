@@ -1,0 +1,26 @@
+---
+const voice = Array.from({ length: 37 }, (_, i) => {
+  const height =
+    (10 + 93 * Math.sin((i / 36) * Math.PI) ** 2) * (0.25 + 0.75 * Math.cos(i * 4) ** 2);
+  return { x: 308 + i * 4, y: 316 - height / 2, height };
+});
+---
+
+<g class="accent">
+  <circle class="ping" cx="349" cy="89" r="6" fill="currentColor" />
+  <text class="inscription" x="366" y="94">
+    LIVE
+  </text>
+  {voice.map(({ x, y, height }, i) => (
+    <rect
+      class="voice"
+      x={x}
+      y={y}
+      width="2.5"
+      height={height}
+      rx="1.2"
+      fill="currentColor"
+      style={`--delay:-${i * 0.143}s`}
+    />
+  ))}
+</g>

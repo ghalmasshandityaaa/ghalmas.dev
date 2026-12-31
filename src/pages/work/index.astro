@@ -1,0 +1,33 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Field from '@features/work/components/Field.astro';
+import { studies } from '@features/work/data/studies';
+import '@features/work/styles/index.css';
+---
+
+<Layout
+  title="Selected work — Ghalmas Shanditya Putra Agung"
+  description="Five backend engineering projects, from processing market data at Phillip Sekuritas Indonesia to tracking daily motorcycle payments at Aizen."
+>
+  <main class="work-index">
+    <h1>Selected work</h1>
+    <nav aria-label="Case studies">
+      {studies.map(({ slug, title, job }, index) => (
+        <a
+          href={`/work/${slug}/`}
+          data-project={slug}
+          data-active={index === 0 || undefined}
+          data-employer={job.name}
+          data-period={job.dates}
+          aria-label={`${title} at ${job.name}`}
+        >
+          {title}
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M4 36 35 5M5 5h30v30" />
+          </svg>
+        </a>
+      ))}
+    </nav>
+    <Field study={studies[0]} browse />
+  </main>
+</Layout>

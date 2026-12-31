@@ -1,0 +1,79 @@
+---
+const ticks = Array.from({ length: 60 }, (_, i) => i);
+const coinLayers = Array.from({ length: 12 }, (_, i) => i);
+const edge = Array.from({ length: 21 }, (_, i) => {
+  const x = Math.cos((i / 20) * Math.PI) * 81;
+  const y = Math.sin((i / 20) * Math.PI) * 24;
+  return `M${x} ${y}v15`;
+}).join('');
+---
+
+<defs>
+  <g id="payday-coin" class="etched">
+    <path d="M-81 0A81 24 0 0 1 81 0V15A81 24 0 0 1 -81 15Z" class="paper" />
+    <path d={edge} />
+    <ellipse rx="81" ry="24" class="grain" />
+    <ellipse rx="67" ry="18" class="light" />
+  </g>
+</defs>
+
+<g transform="translate(307 269)">
+  <g class="etched">
+    <path
+      class="dim"
+      fill-rule="evenodd"
+      d="M0 -237A237 237 0 1 0 .1 -237ZM0 -201A201 201 0 1 0 .1 -201Z"
+    />
+    <circle r="227" />
+    <circle r="215" />
+    <circle r="111" opacity=".35" />
+    <circle r="53" class="dim" />
+    {ticks.map((i) => (
+      <g transform={`rotate(${6 * i})`}>
+        <path d="M0 -229V-221M0 -190V-180" />
+        {i % 5 === 0 && <path d="M-4 -194H4V-162H-4Z" class="light" />}
+      </g>
+    ))}
+    <path d="M-118 -78L12 -10 6 9 -129 -70Z" class="light" />
+    <path d="M-8 -4L124 -99 132 -96 6 8Z" class="grain" />
+    <path d="M-149 0H-67M75 0H150M0 -70V-145M0 75V148" opacity=".44" />
+    <circle r="12" class="light" />
+    <g class="accent clock-hand">
+      <path d="M0 39V-172" />
+      <circle cy="-175" r="6" fill="currentColor" />
+    </g>
+  </g>
+  <g class="accent">
+    <path class="etched" d="M-226 -75A238 238 0 0 1 207 -119" />
+    <circle cx="-226" cy="-75" r="9" fill="currentColor" />
+    <circle cx="207" cy="-119" r="9" fill="currentColor" />
+    <circle cy="72" r="21" class="etched paper" />
+    <path d="M-10 72L-2 80 12 64" fill="none" stroke-width="3" stroke="currentColor" />
+    <text class="inscription" text-anchor="middle" y="121">
+      CLOCKED IN
+    </text>
+  </g>
+</g>
+<g transform="translate(557 453)">
+  {coinLayers.map((i) => (
+    <use href="#payday-coin" y={-i * 17} x={(i % 3) * 3} />
+  ))}
+</g>
+<g transform="translate(460 482)">
+  {coinLayers.slice(0, 4).map((i) => (
+    <use href="#payday-coin" y={-i * 17} />
+  ))}
+</g>
+<g class="etched" transform="translate(625 424) rotate(14)">
+  <circle r="86" cx="-14" class="paper" />
+  <circle r="86" cx="-14" class="light" />
+  <circle r="86" class="paper" />
+  <circle r="83" class="grain" />
+  <circle r="71" class="paper" />
+  <circle r="66" class="dim" />
+  <path
+    class="accent light"
+    fill-rule="evenodd"
+    d="M-47 24V-34H-21Q9 -34 0 -9Q-2 0 -12 2L4 24H-10L-24 4H-34V24ZM-34 -22V-7H-20Q-9 -7 -10 -15Q-10 -22 -21 -22ZM9 38V-17H20V-12Q46 -31 50 0Q52 32 21 22V38ZM21 -2V11Q39 21 39 2Q38 -14 21 -2Z"
+  />
+</g>

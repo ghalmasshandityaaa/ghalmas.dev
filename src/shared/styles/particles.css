@@ -1,0 +1,37 @@
+.particle-source {
+  position: relative;
+  --bleed-x: min(3.5vw, 44px);
+  --bleed-y: 40px;
+}
+.particle-print {
+  position: absolute;
+  left: calc(-1 * var(--bleed-x));
+  top: calc(-1 * var(--bleed-y));
+  width: calc(100% + 2 * var(--bleed-x));
+  height: calc(100% + 2 * var(--bleed-y));
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-printed] {
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+  }
+  [data-printed]::selection,
+  [data-printed] *::selection {
+    -webkit-text-fill-color: var(--ink);
+    background: #305615;
+  }
+  [data-printed] > .particle-print {
+    visibility: visible;
+  }
+  [data-printed] > svg {
+    visibility: hidden;
+  }
+}
+@media print {
+  .particle-print {
+    display: none;
+  }
+}

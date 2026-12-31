@@ -1,0 +1,71 @@
+---
+const sources = Array.from({ length: 20 }, (_, i) => {
+  const col = i % 4;
+  const row = Math.floor(i / 4);
+  const x = 54 + col * 68;
+  const y = 162 + row * 75 - col * 32;
+  return {
+    x,
+    y,
+    trail: `M${x + 26} ${y - 3}C${x + 145} ${y - 41} 316 ${220 + row * 40} 506 ${288 + row * 18}`,
+  };
+});
+---
+
+<defs>
+  <g class="etched" id="warehouse-app">
+    <path class="paper" d="M-24 -12L0 -24 24 -12V13L0 25 -24 13Z" />
+    <path class="light" d="M-24 -12L0 -24 24 -12 0 0Z" />
+    <path class="dim" d="M0 0L24 -12V13L0 25Z" />
+    <path d="M-18 -1L-7 4M-18 6L-11 10" />
+  </g>
+</defs>
+
+<g class="etched" opacity=".25">
+  <path d="M4 491L359 313 754 508M60 516L416 338 754 168M299 528L705 323M336 119L737 320M345 80L747 282M50 92L740 435" />
+</g>
+{sources.map(({ trail }, i) => (
+  <g>
+    <path d={trail} class="etched" opacity=".36" />
+    <path d={trail} class="pulse" style={`--delay:-${i * 0.23}s`} />
+  </g>
+))}
+{sources.map(({ x, y }) => (
+  <use href="#warehouse-app" x={x} y={y} />
+))}
+
+<g class="etched">
+  <path class="dim" d="M352 395L540 296 729 395 540 498Z" />
+  {[367, 340, 313].map((y) => (
+    <g transform={`translate(538 ${y})`}>
+      <path class="paper" d="M-162 -8L0 -91 162 -8V8L0 93 -162 8Z" />
+      <path class="grain" d="M-162 -8L0 74V93L-162 8Z" />
+      <path class="dim" d="M0 74L162 -8V8L0 93Z" />
+      <path class="accent" d="M20 71L42 60M50 56L61 50" />
+    </g>
+  ))}
+  <g class="warehouse-core">
+    <path class="paper" d="M376 169L538 85 700 169V323L538 406 376 323Z" />
+    <path class="light" d="M376 169L538 85 700 169 538 251Z" />
+    <path class="grain" d="M538 251L700 169V323L538 406Z" />
+    <path class="dim" d="M376 169L538 251V406L376 323Z" />
+    <path d="M398 168L538 98 679 168 538 240ZM435 168L538 116 642 168 538 221Z" />
+    <path d="M476 168L538 137 601 168 538 199Z" class="paper" />
+    <path class="accent" d="M491 168L538 145 584 168 538 191Z" />
+    <path
+      class="accent"
+      fill="currentColor"
+      d="M407 232L450 285 407 297V283L431 275 407 245ZM451 307L506 336V348L451 319Z"
+    />
+    {Array.from({ length: 8 }, (_, i) => (
+      <path d={`M561 ${256 + i * 15}l112 -58`} />
+    ))}
+    <path d="M602 219V365M643 199V345" />
+  </g>
+</g>
+<text class="inscription" x="87" y="522">
+  20 APPLICATIONS
+</text>
+<text class="inscription accent" x="489" y="522">
+  01 CLI
+</text>

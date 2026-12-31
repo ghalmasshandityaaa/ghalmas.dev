@@ -1,0 +1,84 @@
+---
+import { candle, period } from '../../lib/candle';
+const quotes = Array.from({ length: period }, (_, i) => candle(i));
+const stride = 24;
+const channels = [
+  'M94 0H135L147 -4L152 9L159 -12L165 7L172 0H258L263 -6L269 4L274 -8L280 0H366L374 -4L380 7L385 -13L391 0H514',
+  'M94 0H170L179 -5L183 8L190 -11L195 0H224L232 -7L239 4L244 -9L253 0H284',
+  'M94 0H206L214 -8L219 8L226 -12L231 0H313L318 -4L325 5L330 -11L338 0H438L445 -6L449 10L454 -12L460 0H514',
+];
+---
+
+<defs>
+  <linearGradient id="market-fade">
+    <stop stop-color="white" stop-opacity="0" />
+    <stop offset=".18" stop-color="white" />
+    <stop offset=".86" stop-color="white" />
+    <stop offset="1" stop-color="white" stop-opacity="0" />
+  </linearGradient>
+  <mask id="market-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="452">
+    <rect x="0" y="0" width="760" height="452" fill="url(#market-fade)" />
+  </mask>
+  <g id="market-strip">
+    {quotes.map(({ high, low, open, close, volume }, i) => (
+      <g transform={`translate(${i * stride + stride / 2} 0)`}>
+        <path class="etched" d={`M0 ${high}V${low}`} />
+        <rect
+          x="-7"
+          y={Math.min(open, close)}
+          width="14"
+          height={Math.max(3, Math.abs(open - close))}
+          fill="var(--paper)"
+        />
+        <rect
+          x="-7"
+          y={Math.min(open, close)}
+          width="14"
+          height={Math.max(3, Math.abs(open - close))}
+          class:list={['etched', open > close ? 'light' : 'dim']}
+        />
+        <path class="etched" opacity=".5" d={`M-3 432v-${volume}m6 0v${volume}`} />
+      </g>
+    ))}
+  </g>
+</defs>
+<g mask="url(#market-edge)">
+  <path class="etched" opacity=".22" d="M0 96H760M0 176H760M0 256H760M0 336H760M0 432H760" />
+  <g class="quote-tape" style={`--quote-width:-${period * stride}px`}>
+    <use href="#market-strip" />
+    <use href="#market-strip" x={period * stride} />
+  </g>
+</g>
+<g transform="translate(65 465)">
+  {channels.map((line, i) => (
+    <g transform={`translate(0 ${i * 30})`}>
+      <text class="inscription" y="5">
+        FEED 0{i + 1}
+      </text>
+      <path class="etched" opacity=".68" d={line} />
+      <path class:list={['pulse', { accent: i === 1 }]} d={line} />
+      <circle
+        cx={i === 1 ? 284 : 514}
+        cy="0"
+        r="4"
+        fill="currentColor"
+        class:list={{ accent: i === 1 }}
+      />
+    </g>
+  ))}
+  <path class="etched accent" opacity=".5" d="M289 30H514" />
+  <g class="accent">
+    <circle class="ping" cx="284" cy="30" r="10" fill="none" stroke="currentColor" />
+    <text class="inscription" x="541" y="35">
+      STALLED
+    </text>
+  </g>
+  <g opacity=".82">
+    <text class="inscription" x="541" y="5">
+      ACTIVE
+    </text>
+    <text class="inscription" x="541" y="65">
+      ACTIVE
+    </text>
+  </g>
+</g>

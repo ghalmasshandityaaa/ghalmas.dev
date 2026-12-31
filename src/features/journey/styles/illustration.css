@@ -1,0 +1,104 @@
+/* SVG <use> clones cannot match an ancestor outside their shadow tree. */
+:is(g, path, rect, circle).etched {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.45 3.35;
+}
+:is(path, circle).paper {
+  fill: var(--paper);
+}
+:is(path, rect, circle, ellipse).light {
+  fill: url(#job-chalk);
+}
+:is(path, circle, ellipse).grain {
+  fill: url(#job-grain);
+}
+:is(path, rect, circle).dim {
+  fill: url(#job-shadow);
+}
+#experience .accent {
+  color: var(--accent);
+}
+#experience .inscription {
+  fill: currentColor;
+  font: 16px var(--mono);
+  letter-spacing: 0.08em;
+  stroke: none;
+}
+#experience .pulse {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 4 35 2 22 1 13;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+@media screen and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  #experience .quote-tape {
+    animation: journey-tape 52s linear infinite;
+  }
+  #experience .ping {
+    animation: journey-flash 1.8s ease-out infinite;
+  }
+  #experience .pulse {
+    animation: journey-signal 1.3s linear var(--delay, 0s) infinite;
+  }
+  #experience .payment-ring {
+    animation: journey-turn 30s linear infinite;
+  }
+  #experience .warehouse-core {
+    animation: journey-lift 4s ease-in-out infinite alternate;
+  }
+  #experience .voice {
+    animation: journey-speak 0.65s ease-in-out var(--delay) infinite alternate;
+  }
+  #experience .clock-hand {
+    animation: journey-turn 60s steps(60) infinite;
+  }
+  #experience :is(.ping, .voice) {
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  #experience.screening .experience-stage:not(.in-view) .chapter-art *,
+  #experience.screening article:not(.exposed) .chapter-art * {
+    animation-play-state: paused;
+  }
+  html[data-flight] #experience .chapter-art * {
+    animation: none;
+  }
+}
+@keyframes journey-tape {
+  to {
+    transform: translateX(var(--quote-width));
+  }
+}
+@keyframes journey-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes journey-lift {
+  to {
+    transform: translateY(-19px);
+  }
+}
+@keyframes journey-flash {
+  80%,
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+@keyframes journey-signal {
+  to {
+    stroke-dashoffset: -77;
+  }
+}
+@keyframes journey-speak {
+  to {
+    transform: scaleY(0.23);
+  }
+}

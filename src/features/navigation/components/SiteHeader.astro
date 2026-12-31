@@ -1,27 +1,55 @@
 ---
-import { CV_PATH } from '../constants/cv-path.constant';
-import WorkMenu from './WorkMenu.astro';
+import { AUTHOR_NAME } from '@features/layout/constants/author-name.constant';
+import { chapters, pages } from '../data/links';
 import '../styles/site-header.css';
+import '../styles/site-index.css';
 
-const onCV = /^\/cv\/?$/.test(Astro.url.pathname);
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+function current(href: string) {
+  if (path === href) return 'page';
+  if (href !== '/' && path.startsWith(href)) return 'location';
+  return undefined;
+}
 ---
 
 <header class="site-header">
+  <a class="home-mark" href="/" rel="home" aria-label={`${AUTHOR_NAME}, home`}>
+    <img src="/favicon.svg" width="40" height="40" alt="" />
+  </a>
   <nav aria-label="Main">
-    {onCV && (
-      <a href="/" rel="home">
-        Home
+    {pages.map(({ label, href }) => (
+      <a
+        class:list={['page-link', { 'contact-link': href === '/contact/' }]}
+        href={href}
+        aria-current={current(href)}
+      >
+        {label}
+        {href === '/contact/' && (
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 14 14 2M3 2h11v11" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+        )}
       </a>
-    )}
-    <WorkMenu />
-    <a href={CV_PATH} aria-current={onCV ? 'page' : undefined}>
-      CV
-    </a>
-    <a href="/#contact">
-      Contact
-      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-        <path d="M2 12 12 2M2 2h10v10"></path>
-      </svg>
-    </a>
+    ))}
+    <details id="site-index">
+      <summary aria-label="Site menu">
+        <span></span>
+      </summary>
+      <div class="index-links">
+        {[chapters, pages].map((group) => (
+          <div>
+            {group.map(({ href, label }) => (
+              <a href={href} aria-current={current(href)}>
+                {label}
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </details>
   </nav>
 </header>
+
+<script>
+  import '../client/site-index';
+</script>

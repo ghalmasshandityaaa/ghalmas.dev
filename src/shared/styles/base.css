@@ -14,19 +14,30 @@ p {
   margin: 0;
 }
 a,
-button {
+button,
+input,
+select,
+textarea {
   color: inherit;
   font: inherit;
 }
 a {
+  text-decoration: none;
   text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
 }
 button,
 summary {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
+}
+:root {
+  scroll-padding-top: var(--header-height);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root:focus-within {
+    scroll-behavior: smooth;
+  }
 }

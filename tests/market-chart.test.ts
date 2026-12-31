@@ -1,15 +1,17 @@
 import { expect, test } from 'bun:test';
-import { PLATES } from '@features/journey/constants/plates.constant';
-import { PlateName } from '@features/journey/enums/plate-name.enum';
+import { candle, period } from '@features/journey/lib/candle';
 
-const { Market, MarketNarrow } = PlateName;
+test('the moving market strip joins its duplicate without jumping or dropping a quote', () => {
+  for (let index = 0; index < period; index++) {
+    expect(candle(index).close).toBe(candle(index + 1).open);
+    expect(candle(index)).toEqual(candle(index + period));
+  }
+});
 
-test.each([Market, MarketNarrow])(
-  '%s: at minute 4 only Rust has reached the last price',
-  (name) => {
-    for (const progress of [0, 0.5, 1]) {
-      const beadX = [0, 1].map((mix) => parseFloat(PLATES[name].draw(progress, mix).bead.slice(1)));
-      expect(beadX).toEqual([78 + 830 * (4 / 15), 908].map((x) => Math.round(x * 10) / 10));
-    }
-  },
-);
+test('the wicks surround both body ends on up and down ticks', () => {
+  for (let index = 0; index < period; index++) {
+    const { high, low, open, close } = candle(index);
+    expect(high).toBeLessThan(Math.min(open, close));
+    expect(low).toBeGreaterThan(Math.max(open, close));
+  }
+});

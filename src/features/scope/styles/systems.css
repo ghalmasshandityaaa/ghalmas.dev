@@ -1,0 +1,212 @@
+#systems {
+  --fixed: var(--header-height);
+  --mast: 6rem;
+  --spread: 70svh;
+  --open: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-inline: var(--gutter);
+}
+
+#systems .atlas {
+  position: absolute;
+}
+
+#systems header {
+  position: sticky;
+  top: var(--fixed);
+  z-index: 1;
+  height: var(--mast);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#systems header::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--fixed)) calc(-1 * var(--gutter)) -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(var(--paper) 78%, transparent);
+  opacity: calc(1 - var(--open));
+}
+
+#systems h2 {
+  font-weight: 560;
+  font-size: clamp(1.625rem, 2.4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+}
+
+#systems nav {
+  display: flex;
+  gap: clamp(1rem, 2.6vw, 3.5rem);
+  font-size: clamp(0.9375rem, 1.12vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--muted);
+}
+
+#systems nav a {
+  display: grid;
+  min-height: 44px;
+  align-items: center;
+}
+
+#systems nav a:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+
+#systems nav a[aria-current] {
+  color: var(--accent);
+}
+
+#systems article {
+  position: relative;
+  scroll-margin-top: var(--mast);
+  display: grid;
+  align-content: center;
+  gap: clamp(2rem, 6svh, 7rem);
+  min-height: calc(100svh - var(--fixed) - var(--mast));
+  padding-block: clamp(1.25rem, 4svh, 4rem) clamp(2.5rem, 7svh, 8rem);
+}
+
+#systems .system-caption {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 36%;
+  column-gap: 3vw;
+}
+
+#systems h3 {
+  font-weight: 540;
+  font-size: clamp(2rem, 5.95vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+#systems p {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.28vw, 1.5rem);
+  max-width: 44ch;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 36rem) {
+  #systems[data-motion] header {
+    margin-bottom: var(--spread);
+  }
+
+  #systems[data-motion] h2 {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    transform-origin: left center;
+    font-size: min(14vw, 25svh);
+    background:
+      radial-gradient(circle, var(--ink) 35%, transparent 48%) 0 0 / clamp(2.5px, 0.31vw, 6px)
+        clamp(2.5px, 0.31vw, 6px),
+      color-mix(in srgb, var(--ink) calc((1 - var(--open)) * 100%), transparent);
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.003em var(--ink);
+    pointer-events: none;
+  }
+
+  #systems[data-motion] nav {
+    margin-left: auto;
+    transform: translate(
+      calc((100% - 100vw + 2 * var(--gutter)) / 2 * var(--open)),
+      calc(46svh * var(--open))
+    );
+  }
+
+  #systems[data-motion] .system-caption {
+    transform: translateY(calc((1 - var(--plot)) * 3rem));
+  }
+}
+
+@media (max-width: 54rem) {
+  #systems {
+    --mast: 7rem;
+  }
+
+  #systems header {
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  #systems[data-motion] h2 {
+    top: 24%;
+  }
+
+  #systems nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  #systems[data-motion] nav {
+    margin-top: 2rem;
+  }
+
+  #systems .system-caption {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  #systems h3 {
+    font-size: clamp(1.95rem, 9.55vw, 4.5rem);
+  }
+
+  #systems p {
+    max-width: 62ch;
+  }
+}
+
+@media (max-width: 34rem) {
+  #systems {
+    --mast: 7.75rem;
+  }
+
+  #systems nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #systems nav a {
+    min-height: 36px;
+  }
+
+  #systems nav a:nth-child(3n + 2) {
+    justify-content: center;
+  }
+
+  #systems nav a:nth-child(3n) {
+    justify-content: end;
+  }
+
+  #systems article {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-height: 35.99rem), print {
+  #systems header {
+    position: relative;
+    top: auto;
+  }
+
+  #systems article {
+    scroll-margin-top: 0;
+  }
+}

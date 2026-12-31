@@ -1,0 +1,46 @@
+---
+import { chapters } from '../data/chapters';
+import { glyphPaths, glyphs } from '../lib/glyphs';
+import Diagram from './Diagram.astro';
+import '../styles/systems.css';
+import '../styles/diagram.css';
+
+const anchor = (topic: string) => `systems-${topic.toLowerCase()}`;
+---
+
+<section id="systems" aria-labelledby="systems-title">
+  <svg class="atlas" width="0" height="0" aria-hidden="true">
+    <defs>
+      {glyphs.map((name) => (
+        <g id={`systems-${name}`} stroke="currentColor" stroke-linecap="round" fill="none">
+          {glyphPaths(name).map((d, i) => (
+            <path d={d} stroke-width={1.6 + i * 0.55} opacity={0.3 + 0.35 * i} />
+          ))}
+        </g>
+      ))}
+    </defs>
+  </svg>
+  <header>
+    <h2 id="systems-title">System design</h2>
+    <nav aria-label="System design topics">
+      {chapters.map(({ topic }) => (
+        <a href={`#${anchor(topic)}`}>{topic}</a>
+      ))}
+    </nav>
+  </header>
+  {chapters.map((chapter) => (
+    <article id={anchor(chapter.topic)} aria-labelledby={`${anchor(chapter.topic)}-name`}>
+      <div class="system-caption">
+        <h3 id={`${anchor(chapter.topic)}-name`}>{chapter.heading}</h3>
+        <p>{chapter.note}</p>
+      </div>
+      <Diagram chapter={chapter} />
+      <Diagram chapter={chapter} portrait />
+    </article>
+  ))}
+</section>
+
+<script>
+  import { runSystems } from '../client/run-systems';
+  document.querySelectorAll<HTMLElement>('#systems').forEach(runSystems);
+</script>

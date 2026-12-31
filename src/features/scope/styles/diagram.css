@@ -1,0 +1,99 @@
+#systems .system-flow {
+  display: block;
+  width: 100%;
+  justify-self: center;
+  overflow: visible;
+}
+
+#systems .portrait {
+  display: none;
+}
+
+#systems .station {
+  fill: var(--ink);
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  text-anchor: middle;
+  font-weight: 550;
+}
+
+#systems .detail {
+  fill: var(--muted);
+  font: 18px var(--mono);
+}
+
+#systems .model {
+  color: var(--ink);
+}
+
+#systems .focus {
+  color: var(--accent);
+}
+
+#systems .conduit {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-opacity: 0.72;
+}
+
+#systems .signal {
+  display: none;
+}
+
+@media (max-width: 54rem) {
+  #systems .system-flow:not(.portrait) {
+    display: none;
+  }
+
+  #systems .portrait {
+    display: block;
+    width: min(100%, clamp(20rem, 43svh, 28rem));
+  }
+
+  #systems .station {
+    font-size: 19px;
+  }
+
+  #systems .detail {
+    font-size: 15px;
+  }
+
+  #systems .conduit {
+    stroke-width: 1;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  #systems[data-motion] .system-flow g {
+    --draw: clamp(0, calc(1.6 * var(--plot) - 0.1 * var(--step)), 1);
+  }
+
+  #systems[data-motion] .station {
+    opacity: calc(0.12 + var(--draw) * 0.88);
+  }
+
+  #systems[data-motion] .conduit {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--draw));
+    opacity: var(--draw);
+  }
+
+  #systems[data-motion][data-visible] article[data-live] .signal {
+    display: inline;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-dasharray: 0.065 1;
+    animation: system-signal 4.8s linear calc(0.58s * var(--step)) infinite both;
+    opacity: var(--draw);
+  }
+}
+
+@keyframes system-signal {
+  from {
+    stroke-dashoffset: 0.065;
+  }
+  26%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}

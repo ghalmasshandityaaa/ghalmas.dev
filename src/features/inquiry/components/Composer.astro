@@ -1,0 +1,75 @@
+---
+import { LINKEDIN_URL } from '@features/career/constants/linkedin-url.constant';
+import { limits } from '../lib/inquiry';
+import '../styles/composer.css';
+
+const live = import.meta.env.PUBLIC_CONTACT_MODE === 'live';
+---
+
+<section class="composer" aria-label="Project inquiry">
+  <noscript>To get in touch, use the LinkedIn link above. The form needs JavaScript.</noscript>
+  <form
+    id="inquiry"
+    method="dialog"
+    aria-describedby="delivery-note"
+    data-live={live ? 'yes' : 'no'}
+  >
+    <fieldset disabled>
+      <label for="sender">Your name</label>
+      <input id="sender" autocomplete="name" required maxlength={limits.name} />
+      <label for="reply">Your email</label>
+      <input id="reply" type="email" autocomplete="email" required maxlength={limits.email} />
+      <label for="project">Project details</label>
+      <textarea
+        id="project"
+        rows="4"
+        required
+        minlength="10"
+        maxlength={limits.message}
+        placeholder="What are you building, and where could I help?"
+      ></textarea>
+      <p id="delivery-note">
+        {live
+          ? 'I’ll use your email to reply to this inquiry.'
+          : 'Your message stays in this browser.'}
+      </p>
+      <button type="submit" aria-describedby="delivery-note">
+        <span>{live ? 'Send message' : 'Preview message'}</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+          <path
+            d="m2 9 20-7-7 20-4-9-9-4Zm9 4L22 2"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </button>
+    </fieldset>
+  </form>
+  <p id="delivery-status" role="status"></p>
+  <div id="receipt" hidden>
+    <h2 tabindex="-1" aria-describedby="confirmation">
+      {live ? 'Thank you.' : 'Message preview'}
+    </h2>
+    <p id="confirmation">
+      {live ? (
+        'Your message was accepted for delivery.'
+      ) : (
+        <>
+          No email was sent. To reach me, <a href={LINKEDIN_URL}>message me on LinkedIn</a>.
+        </>
+      )}
+    </p>
+    {!live && <p id="draft" dir="auto"></p>}
+    <button type="button">{live ? 'Compose another' : 'Edit message'}</button>
+    {!live && (
+      <button type="submit" form="inquiry">
+        Replay animation
+      </button>
+    )}
+  </div>
+</section>
+
+<script>
+  import '../scripts/compose';
+</script>

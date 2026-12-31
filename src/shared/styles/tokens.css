@@ -1,10 +1,13 @@
 :root {
-  --ink: #191917;
-  --paper: #faf9f5;
-  --red: #ed4525;
+  --paper: #08090a;
+  --ink: #f3f2ef;
+  --muted: #a5a5a6;
+  --accent: #b3ff38;
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --settle: cubic-bezier(0.22, 0.75, 0.24, 1);
-  --gutter: clamp(20px, 4vw, 88px);
-  --header-height: clamp(4.5rem, 11svh, 8rem);
+  --gutter: clamp(20px, 5vw, 96px);
+  --header-height: 80px;
+  color-scheme: dark;
   background: var(--paper);
   color: var(--ink);
   font:
@@ -14,13 +17,8 @@
   font-kerning: normal;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   :root {
-    --header-height: clamp(4rem, 9.5svh, 5rem);
-  }
-}
-@media (max-height: 540px) and (orientation: landscape) {
-  :root {
-    --header-height: clamp(3.25rem, 14svh, 4.5rem);
+    --header-height: 64px;
   }
 }

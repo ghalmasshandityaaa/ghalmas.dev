@@ -1,0 +1,61 @@
+---
+import { phillipJob } from '@features/career/data/phillip-job';
+---
+
+<p class="identity">
+  <span>Jakarta, Indonesia</span>
+  <span>{phillipJob.role}</span>
+</p>
+<p class="intro">
+  I started out checking customer records. Today I build software that carries stock prices from the
+  exchange to traders’ screens.
+</p>
+<nav aria-label="More about me">
+  <a href="/cv/">View my CV</a>
+  <a href="/contact/">Get in touch</a>
+</nav>
+
+<style>
+  .identity {
+    position: absolute;
+    inset: 41% var(--gutter) auto;
+    display: flex;
+    justify-content: space-between;
+    font: 0.8rem var(--mono);
+    pointer-events: none;
+  }
+  .intro {
+    position: relative;
+    max-width: 48ch;
+    margin-block: 1rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.36vw, 1.35rem);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  nav {
+    position: relative;
+    display: flex;
+    gap: 2rem;
+  }
+  a {
+    padding-block: 0.8rem;
+    text-decoration: underline;
+    text-underline-offset: 0.34em;
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--accent);
+  }
+  @media (width < 980px) {
+    .identity {
+      position: relative;
+      inset: auto;
+      gap: 0.25rem 1rem;
+      margin-top: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      font: inherit;
+    }
+  }
+</style>

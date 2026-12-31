@@ -1,16 +1,63 @@
 ---
-import FooterEnds from './FooterEnds.astro';
-import ProfileList from './ProfileList.astro';
-import '@shared/styles/display-heading.css';
+import { chapters, pages } from '@features/navigation/data/links';
+import { profileLinks } from '../data/profile-links';
 import '../styles/contact.css';
-import '../styles/thread-end.css';
-import '@shared/styles/take-position.css';
 import '../styles/contact-motion.css';
+
+const onContact = /^\/contact\/?$/.test(Astro.url.pathname);
+const invitation = onContact ? 'View work' : 'Get in touch';
 ---
 
-<footer id="contact" aria-labelledby="contact-title">
-  <div class="thread-end" aria-hidden="true"></div>
-  <h2 id="contact-title">Contact</h2>
-  <ProfileList />
-  <FooterEnds />
+<footer
+  id={Astro.url.pathname === '/' ? 'contact' : undefined}
+  class="site-footer"
+  aria-labelledby="invitation"
+>
+  <canvas class="tidal-field" aria-hidden="true"></canvas>
+  <h2 id="invitation">
+    <a href={onContact ? '/work/' : '/contact/'}>
+      <span>
+        {invitation.split(' ').map((word, index) => (
+          <>
+            {index > 0 && ' '}
+            <span class="word">{word}</span>
+          </>
+        ))}
+      </span>
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path d="M5 75 74 6M9 6h65v65" stroke="currentColor" stroke-width="9" />
+      </svg>
+    </a>
+  </h2>
+  <nav aria-label="Footer">
+    <p>
+      Jakarta, Indonesia
+      <br />
+      <time hidden></time>
+    </p>
+    {[chapters, pages].map((group) => (
+      <div>
+        {group.map(({ label, href }) => (
+          <a href={href}>{label}</a>
+        ))}
+      </div>
+    ))}
+    <div>
+      {profileLinks.map(({ label, href }) => (
+        <a href={href} rel="me">
+          {label}
+        </a>
+      ))}
+    </div>
+    <a class="back-top" href="#top">
+      Back to top
+      <svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true">
+        <path d="M7 16V1M1 7l6-6 6 6" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </a>
+  </nav>
 </footer>
+
+<script>
+  import '../client/footer';
+</script>

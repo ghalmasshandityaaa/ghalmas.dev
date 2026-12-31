@@ -1,0 +1,62 @@
+---
+const days = Array.from({ length: 30 }, (_, day) => ({
+  angle: 186 + day * 12,
+  paid: day < 20,
+}));
+---
+
+<g transform="translate(380 280)">
+  <g class="etched">
+    <circle r="246" opacity=".55" />
+    <circle r="156" />
+    <path
+      class="grain"
+      fill-rule="evenodd"
+      d="M0 -145A145 145 0 1 0 .1 -145ZM0 -128A128 128 0 1 0 .1 -128Z"
+    />
+    <path d="M-110 25A113 113 0 0 1 25 -110M110 -25A113 113 0 0 1 -25 110" />
+  </g>
+  <circle
+    r="136"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="15"
+    pathLength="90"
+    stroke-dasharray=".15 .85"
+  />
+  <path
+    fill="currentColor"
+    fill-rule="evenodd"
+    d="M-81 37V-59H-41C-17 -59 -4 -48 -4 -27Q-4 -6 -24 2L0 37H-25L-46 5H-60V37Z
+       M-60 -41V-13H-42Q-25 -13 -25 -27Q-25 -41 -42 -41Z
+       M8 64V-34H28V-25Q36 -36 51 -36C93 -36 93 39 51 39Q36 39 28 29V64Z
+       M28 1.5C28 28 61 28 61 1.5C61 -25 28 -25 28 1.5Z"
+  />
+  <g class="payment-ring">
+    {days.map(({ angle, paid }) => (
+      <g transform={`rotate(${angle})`}>
+        <path
+          class:list={['etched', paid ? 'grain' : 'dim']}
+          opacity={paid ? 1 : 0.5}
+          d="M-17 -210A211 211 0 0 1 17 -210L25 -170A172 172 0 0 0 -2 -172Z"
+        />
+        {paid && (
+          <path
+            class="accent"
+            fill="currentColor"
+            d="M-17 -210A211 211 0 0 1 17 -210L19 -202A203 203 0 0 0 -14 -203Z"
+          />
+        )}
+      </g>
+    ))}
+    <g class="accent" transform="rotate(-30)">
+      <path
+        d="M-113 195.72A226 226 0 1 1 226 0"
+        stroke="currentColor"
+        stroke-width="4"
+        fill="none"
+      />
+      <circle cx="226" r="10" fill="currentColor" />
+    </g>
+  </g>
+</g>

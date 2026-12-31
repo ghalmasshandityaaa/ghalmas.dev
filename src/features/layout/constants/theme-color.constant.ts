@@ -1,1 +1,1 @@
-export const THEME_COLOR = '#faf9f5';
+export const THEME_COLOR = 'rgb(8, 9, 10)';

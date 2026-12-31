@@ -9,17 +9,18 @@
 ![Bun](https://img.shields.io/badge/Bun-1.4.5-000000?style=flat-square)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square)
 
-An interactive portfolio that presents professional experience through scroll-driven SVG illustrations, paired with a clean, print-ready CV. Built with Astro 7 and strict TypeScript, the site ships as static HTML, CSS, and JavaScript — with no server, database, or client-side UI framework.
+Astro builds the portfolio and print-ready CV as static pages. An optional Cloudflare Worker handles contact form submissions.
 
-## Highlights
+## Pages
 
-- **Narrative home page** — An opening wire sculpture, five role-based chapters with custom SVG plates and expandable engineering notes, and a continuous red thread connecting the story from hero to footer.
-- **Interactive case study** — The Phillip Sekuritas chapter compares a .NET and Rust pricing engine through a candlestick chart, showing how far each implementation gets by minute four.
-- **Morphing Scope illustration** — A single line drawing represents Backend APIs, Cloud infrastructure, and DevOps & CI/CD, changing shape with scroll or radio selection.
-- **Print-ready CV** — A dedicated `/cv/` page contains the full work history and education, with a print stylesheet for saving as PDF.
-- **Progressive and accessible** — Content remains readable without JavaScript, controls use native elements, keyboard focus is visible, and motion respects `prefers-reduced-motion`.
-- **Performance-focused** — SVG frames are pre-rendered at build time, the variable font is self-hosted, scroll listeners are passive, and repaints are batched to one per animation frame.
-- **Maintainable codebase** — Feature-based modules, pure geometry functions, strict type checking, unit tests, linting, formatting, and Git hooks.
+- `/` opens with a portrait and name made of particles. Follow the green reflection in the glasses through five projects and out to a network of services. Move the pointer to scatter nearby particles or scroll back to retrace the signal.
+- `/#experience` jumps to five career scenes. `/#systems` goes straight to six interactive architecture diagrams and the closing wave. Reduced motion shows the illustrations without the flight.
+- `/about/` describes Ghalmas’s path into backend engineering.
+- `/work/` lists five case studies: `/work/market-data/`, `/work/payments/`, `/work/warehouse/`, `/work/video/`, and `/work/hris/`.
+- `/contact/` offers an inquiry form and profile links.
+- `/cv/` includes work history and education. Use the browser’s print dialog to print or save a PDF.
+
+The site supports keyboard navigation and respects `prefers-reduced-motion`.
 
 ## Tech Stack
 
@@ -27,10 +28,10 @@ An interactive portfolio that presents professional experience through scroll-dr
 | ---------- | ------------------------------------------------------------------ |
 | Framework  | Astro 7                                                            |
 | Language   | TypeScript (`astro/tsconfigs/strictest`)                           |
-| Styling    | Vanilla CSS, container queries, `:has()`, scroll-driven animations |
+| Styling    | Vanilla CSS, self-hosted Instrument Sans                           |
 | Runtime    | Bun 1.4.5, Node.js `>=22.23.4`                                     |
 | Quality    | ESLint, Prettier, `astro check`, `bun:test`, Lefthook              |
-| Deployment | Cloudflare Workers static assets                                   |
+| Deployment | Static hosting or Cloudflare Workers with optional Resend delivery |
 
 ## Getting Started
 
@@ -70,21 +71,22 @@ bun run preview
 | `bun run format:check` | Check formatting without changing files                |
 | `bun run test`         | Run unit tests with `bun:test`                         |
 | `bun run validate`     | Run format check, lint, type check, and tests in order |
-| `bun run deploy`       | Deploy `dist/` with Wrangler                           |
+| `bun run deploy`       | Deploy the Worker and static assets with Wrangler      |
 
 ## Environment
 
-Only one environment variable is used, and only at build time:
+Build-time settings:
 
-| Variable   | Default               | Purpose                                |
-| ---------- | --------------------- | -------------------------------------- |
-| `SITE_URL` | `https://ghalmas.dev` | Origin for canonical URLs and `og:url` |
+| Variable              | Default               | Purpose                                                                          |
+| --------------------- | --------------------- | -------------------------------------------------------------------------------- |
+| `SITE_URL`            | `https://ghalmas.dev` | Origin for canonical URLs and `og:url`. An empty value uses the default.         |
+| `PUBLIC_CONTACT_MODE` | `demo`                | Set to `live` only when deploying with the [contact Worker](#live-contact-form). |
 
 ```sh
 SITE_URL=https://example.com bun run build
 ```
 
-An empty value also falls back to the default.
+By default, the contact form runs in demo mode both locally and after deployment. It sends no form data.
 
 ## Project Structure
 
@@ -94,30 +96,26 @@ An empty value also falls back to the default.
 ├── public/            # Static icons and assets copied to dist/
 ├── src/
 │   ├── features/      # Self-contained feature modules
+│   │   ├── about/      # Background and career narrative
 │   │   ├── career/     # Work history data
 │   │   ├── contact/    # Footer and profile links
 │   │   ├── cv/         # CV page, education, print controls
-│   │   ├── hero/       # Introduction, local time, scroll cue
-│   │   ├── journey/    # Chapters and scroll-driven SVG plates
+│   │   ├── flight/     # Continuous home particle animation
+│   │   ├── hero/       # Name and portrait
+│   │   ├── inquiry/    # Contact form
+│   │   ├── journey/    # Illustrated career scenes
 │   │   ├── layout/     # Head, SEO, Open Graph, skip link
-│   │   ├── navigation/ # Header and Work menu
-│   │   ├── overture/   # Interactive opening illustration
-│   │   └── scope/      # Morphing focus-area illustration
+│   │   ├── navigation/ # Site navigation
+│   │   ├── scope/      # Interactive architecture diagrams
+│   │   └── work/       # Case study index and detail pages
 │   ├── layouts/       # Shared page layout
-│   ├── pages/         # / and /cv/ routes
+│   ├── pages/         # Astro routes
 │   └── shared/        # Reusable DOM, math, SVG, and style utilities
 ├── tests/             # Unit tests
 ├── astro.config.ts
-├── wrangler.jsonc     # Cloudflare Workers static assets config
+├── wrangler.jsonc     # Worker and static asset configuration
 └── package.json
 ```
-
-## Architecture
-
-- **Feature-based modules.** Each feature owns its components, browser scripts, pure logic, data, and styles. Code shared by multiple features lives in `src/shared`.
-- **Deterministic SVG illustrations.** Pure TypeScript functions compute every path. The same functions run during the build to pre-render SVG frames in the HTML and in the browser to update them on scroll.
-- **Shared career data.** A single career dataset powers the home page, CV, and Work menu. Geometry stays separate from DOM code, and content stays separate from markup.
-- **Static output.** The build produces plain files in `dist/` with root-relative links (`/`, `/cv/`), designed to be served at a domain root.
 
 ## Editing Content
 
@@ -125,13 +123,9 @@ An empty value also falls back to the default.
 - **Education:** edit `src/features/cv/data/education.ts`.
 - **Profile links:** edit `src/features/contact/data/profile-links.ts`.
 
-Some copy is intentionally kept next to its component, such as the hero introduction, chapter captions, and CV summary. After editing content, run `bun run validate` and check desktop, mobile, and print views in the browser.
-
 ## Testing and Quality
 
-`bun run validate` is the main quality gate. It checks formatting, linting, types, and unit tests.
-
-Unit tests cover career data and ordering, privacy checks, continuous thread geometry between illustration plates, the market chart and transition logic, Overture and Scope geometry, and shared utilities. There is no automated browser or visual test suite, so layout and animation changes should be verified manually.
+Run `bun run validate` for formatting, lint, type checks, and unit tests. Check layouts on desktop and mobile, try keyboard navigation and reduced motion, and inspect `/cv/` in print preview.
 
 Lefthook installs Git hooks during `bun install`:
 
@@ -148,10 +142,9 @@ bun run validate
 SITE_URL=https://ghalmas.dev bun run build
 ```
 
-Upload the contents of `dist/` to any static host, or deploy to Cloudflare Workers using the included `wrangler.jsonc`:
+Upload the contents of `dist/` to a static host, or deploy to Cloudflare Workers using the included `wrangler.jsonc`:
 
 ```sh
-bun run build
 bun run deploy
 ```
 
@@ -159,9 +152,28 @@ For Cloudflare dashboard builds, use `/` as the root directory, `bun run build` 
 
 The host must serve the site at the domain root and resolve directory requests to `index.html` so `/cv/` works. Hashed assets in `dist/_astro/` can be cached long-term; HTML should be revalidated.
 
+### Live contact form
+
+The live form submits messages to the same-origin `POST /api/contact` endpoint. The Cloudflare Worker handles delivery through Resend. A static host alone cannot deliver messages.
+
+Set the Resend API key, a verified sender (`CONTACT_FROM`), and the recipient (`CONTACT_TO`) as Worker secrets. Enter each value at the prompt:
+
+```sh
+bunx wrangler secret put RESEND_API_KEY
+bunx wrangler secret put CONTACT_FROM
+bunx wrangler secret put CONTACT_TO
+```
+
+Both flags are required: `PUBLIC_CONTACT_MODE=live` enables submission in the browser at build time, and `CONTACT_MODE=live` enables delivery in the Worker at runtime.
+
+```sh
+PUBLIC_CONTACT_MODE=live bun run build
+bunx wrangler deploy --var CONTACT_MODE:live
+```
+
 ## Privacy
 
-This repository is public. Do not commit personal email addresses, phone numbers, home addresses, or résumé PDFs. Public contact is limited to LinkedIn and GitHub.
+This repository is public. Do not commit personal email addresses, phone numbers, home addresses, résumé PDFs, or secrets. Keep the sender, recipient, and API key out of `PUBLIC_*` variables and client code.
 
 Private PDFs, `.env*` files, and `*:Zone.Identifier` files are excluded from Git and blocked by pre-commit hooks and the dev server. Tests also scan source content for contact details and PDF references.
 

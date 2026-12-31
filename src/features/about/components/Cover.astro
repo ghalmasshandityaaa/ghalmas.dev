@@ -1,0 +1,83 @@
+---
+import Portrait from '@features/hero/components/Portrait.astro';
+import Introduction from './Introduction.astro';
+---
+
+<header>
+  <div class="portrait">
+    <Portrait />
+  </div>
+  <h1>
+    I’m Ghalmas<span>.</span>
+  </h1>
+  <Introduction />
+</header>
+
+<style>
+  header {
+    position: relative;
+    display: grid;
+    align-content: end;
+    justify-items: center;
+    text-align: center;
+    min-height: clamp(680px, 100svh, 1200px);
+    padding: 0 var(--gutter) max(4svh, 28px);
+    overflow: clip;
+    view-timeline-name: --cover;
+  }
+  .portrait {
+    position: absolute;
+    inset: 6% 0 12%;
+    margin-inline: auto;
+    max-width: min(97svh, 100%);
+    mask-image: linear-gradient(black 55%, transparent 94%);
+  }
+  h1 {
+    position: relative;
+    font-size: clamp(47px, min(14.5vw, 20svh), 240px);
+    letter-spacing: -0.078em;
+    line-height: 1;
+    font-weight: 560;
+  }
+  span {
+    color: var(--accent);
+  }
+  @media (width < 980px) {
+    header {
+      min-height: clamp(650px, 100svh, 1040px);
+    }
+    .portrait {
+      inset: 8% 0 25%;
+      max-width: 100%;
+    }
+  }
+  @media (width < 470px) {
+    .portrait {
+      bottom: 32%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .portrait,
+      h1 {
+        animation: depart linear both;
+        animation-timeline: --cover;
+        animation-range: exit 0% exit 95%;
+      }
+      h1 {
+        animation-name: lift;
+      }
+    }
+  }
+  @keyframes depart {
+    to {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+  @keyframes lift {
+    to {
+      transform: translateY(-45%);
+    }
+  }
+</style>

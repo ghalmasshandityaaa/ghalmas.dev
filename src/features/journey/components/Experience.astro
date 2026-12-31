@@ -1,0 +1,69 @@
+---
+import { chapters } from '../data/chapters';
+import Grain from './Grain.astro';
+import Calls from './scenes/Calls.astro';
+import Market from './scenes/Market.astro';
+import Payday from './scenes/Payday.astro';
+import Warehouse from './scenes/Warehouse.astro';
+import Wheel from './scenes/Wheel.astro';
+import '../styles/experience.css';
+import '../styles/illustration.css';
+---
+
+<section id="experience" aria-label="Experience" style={`--count:${chapters.length}`}>
+  <Grain />
+  {chapters.map(({ job }, index) => (
+    <span class="chapter-stop" id={job.id} style={`--index:${index}`} aria-hidden="true"></span>
+  ))}
+  <div class="experience-stage">
+    <nav aria-label="Jump to experience">
+      {chapters.map(({ job, short }) => (
+        <a href={`#${job.id}`} aria-label={job.name}>
+          {short}
+        </a>
+      ))}
+    </nav>
+    {chapters.map(({ job, title, story, slug }, index) => (
+      <article aria-labelledby={`${job.id}-title`} style={`--index:${index}`}>
+        <div class="chapter-copy">
+          <p class="chapter-date">
+            <span>{job.name}</span> {job.dates}
+          </p>
+          <h2 id={`${job.id}-title`}>
+            {title[0]}
+            <br />
+            {title[1]}
+          </h2>
+          <p class="chapter-story">{story}</p>
+          <a class="chapter-link" href={`/work/${slug}/`} aria-label={`View work at ${job.name}`}>
+            View work
+            <svg
+              aria-hidden="true"
+              width="17"
+              height="17"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+            >
+              <path d="M3 15 15 3M3 3h12v12" />
+            </svg>
+          </a>
+        </div>
+        <div class="chapter-art" aria-hidden="true">
+          <svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg">
+            {slug === 'market-data' && <Market />}
+            {slug === 'payments' && <Wheel />}
+            {slug === 'warehouse' && <Warehouse />}
+            {slug === 'video' && <Calls />}
+            {slug === 'hris' && <Payday />}
+          </svg>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  import '../client/experience';
+</script>

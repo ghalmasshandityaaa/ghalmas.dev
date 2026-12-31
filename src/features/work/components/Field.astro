@@ -1,0 +1,66 @@
+---
+import type { Study } from '../data/studies';
+import { surfaces, strips, samples } from '../lib/surfaces';
+import '../styles/field.css';
+
+interface Props {
+  study: Study;
+  browse?: boolean;
+}
+
+const { study, browse = false } = Astro.props;
+const surface = surfaces[study.slug];
+let outline = '';
+for (let row = 0; row < strips; row += 3) {
+  for (let i = 0; i <= samples; i += 3) {
+    const [x, y] = surface(i / samples, row);
+    outline += `${i ? ' ' : 'M'}${Math.round(x * 400)},${Math.round(y * 400)}`;
+  }
+}
+---
+
+<figure class="work-field">
+  <div class="work-plot" aria-hidden="true">
+    <canvas data-surface={study.slug}></canvas>
+    <svg viewBox="-500 -500 1000 1000" fill="none" stroke="currentColor">
+      <path d={outline} stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"></path>
+    </svg>
+  </div>
+  <figcaption>
+    {browse ? (
+      <>
+        <button type="button" aria-label="Preview previous project" data-step="-1" hidden>
+          <svg viewBox="0 0 32 24" aria-hidden="true">
+            <path d="M12 3 3 12l9 9M3 12h26" />
+          </svg>
+        </button>
+        <a href={`/work/${study.slug}/`} aria-live="polite" aria-atomic="true">
+          <span>{study.job.name}</span>
+          <small>{study.job.dates}</small>
+        </a>
+        <button type="button" aria-label="Preview next project" data-step="1" hidden>
+          <svg viewBox="0 0 32 24" aria-hidden="true">
+            <path d="m20 3 9 9-9 9M29 12H3" />
+          </svg>
+        </button>
+      </>
+    ) : (
+      <small>{study.caption}</small>
+    )}
+  </figcaption>
+</figure>
+
+<script>
+  import { field } from '../lib/field';
+  import { surfaces } from '../lib/surfaces';
+  import { preview } from '../lib/preview';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-surface]');
+  const context = canvas?.getContext('2d');
+  const surface = Object.entries(surfaces).find(([slug]) => slug === canvas?.dataset.surface)?.[1];
+  if (context && surface) {
+    const change = field(context, surface);
+    const link = document.querySelector<HTMLAnchorElement>('.work-field figcaption a');
+    if (link) preview(link, change);
+  }
+</script>

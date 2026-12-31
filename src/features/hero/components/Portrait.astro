@@ -1,0 +1,41 @@
+<div class="portrait" data-portrait aria-hidden="true">
+  <img src="/portrait.png" alt="" width="800" height="800" fetchpriority="high" />
+  {Astro.url.pathname !== '/' && <canvas width="1024" height="1024"></canvas>}
+</div>
+
+<script>
+  import '../client/portrait';
+</script>
+
+<style>
+  .portrait {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    container-type: size;
+  }
+  img,
+  canvas {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 100cqmin;
+    height: auto;
+  }
+  canvas {
+    width: 128cqmin;
+    mask-image: radial-gradient(closest-side, black 84%, transparent 100%);
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-painted] img {
+      visibility: hidden;
+    }
+    [data-painted] canvas {
+      visibility: visible;
+    }
+  }
+</style>

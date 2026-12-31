@@ -1,6 +1,11 @@
 /* Import after the chrome styles: these overrides rely on source order. */
 @media print {
   :root {
+    --ink: black;
+    --paper: white;
+    --accent: var(--ink);
+    --muted: #444;
+    color-scheme: light;
     background: white;
   }
   .site-header,

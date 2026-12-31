@@ -1,6 +1,6 @@
 .skip-link {
-  position: absolute;
-  z-index: 10;
+  position: fixed;
+  z-index: 101;
   left: var(--gutter);
   top: 1rem;
   padding: 0.5rem;

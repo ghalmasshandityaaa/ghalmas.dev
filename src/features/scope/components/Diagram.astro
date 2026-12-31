@@ -1,0 +1,49 @@
+---
+import type { Chapter } from '../data/chapters';
+import { diagram } from '../lib/diagram';
+
+interface Props {
+  chapter: Chapter;
+  portrait?: boolean;
+}
+const { chapter, portrait = false } = Astro.props;
+const { stations, links } = diagram(chapter, portrait);
+const id = `flow-${chapter.topic}-${portrait ? 'portrait' : 'wide'}`;
+const description = chapter.stages
+  .map((stage) => stage.map(([name, detail]) => `${name} (${detail})`).join(' and '))
+  .join(' to ');
+---
+
+<svg
+  role="img"
+  aria-labelledby={`${id}-title ${id}-desc`}
+  viewBox={portrait ? '0 0 352 508' : '0 0 1200 396'}
+  class:list={['system-flow', { portrait }]}
+>
+  <title id={`${id}-title`}>{chapter.heading}</title>
+  <desc id={`${id}-desc`}>{description}.</desc>
+  <defs>
+    <marker id={`${id}-tip`} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L7 4L0 8" fill="none" stroke="var(--muted)" />
+    </marker>
+  </defs>
+  {links.map(({ d, step }) => (
+    <g fill="none" stroke-linecap="round" style={`--step:${step}`}>
+      <path class="conduit" d={d} pathLength="1" marker-end={`url(#${id}-tip)`} />
+      <path class="signal" d={d} pathLength="1" aria-hidden="true" />
+    </g>
+  ))}
+  {stations.map(({ service: [name, detail, glyph, focus], step, x, y }) => (
+    <g transform={`translate(${x} ${y})`} style={`--step:${step}`}>
+      <g class="station">
+        <g transform={portrait ? 'scale(.51)' : undefined}>
+          <use href={`#systems-${glyph}`} class:list={['model', { focus }]} />
+        </g>
+        <text y={portrait ? 46 : 88}>{name}</text>
+        <text y={portrait ? 66 : 114} class="detail">
+          {detail}
+        </text>
+      </g>
+    </g>
+  ))}
+</svg>

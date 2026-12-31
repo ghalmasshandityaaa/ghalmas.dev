@@ -1,0 +1,97 @@
+html:has(#site-index[open]) {
+  overflow: hidden;
+}
+.site-header:has(#site-index[open]) {
+  background: var(--paper);
+  pointer-events: auto;
+}
+.site-header:has(#site-index[open]) .page-link {
+  display: none;
+}
+#site-index summary {
+  width: 44px;
+  margin-inline: -10px;
+  justify-content: center;
+  list-style: none;
+}
+#site-index summary::-webkit-details-marker {
+  display: none;
+}
+#site-index summary span::before,
+#site-index summary span::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  transform: translateY(-3px);
+}
+#site-index summary span::after {
+  transform: translateY(3px);
+}
+#site-index summary:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+#site-index[open] summary span::before {
+  transform: translateY(1px) rotate(45deg);
+}
+#site-index[open] summary span::after {
+  transform: translateY(-1px) rotate(-45deg);
+}
+.index-links {
+  position: fixed;
+  inset: var(--header-height) 0 0;
+  display: grid;
+  grid-template-columns: 57% 1fr;
+  align-content: safe center;
+  align-items: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2rem var(--gutter) max(2rem, 9svh);
+  background: var(--paper);
+  font-size: clamp(2.5rem, min(8.3vw, 15svh), 10rem);
+  line-height: 1.14;
+  letter-spacing: -0.065em;
+  font-weight: 550;
+}
+.index-links a {
+  width: fit-content;
+}
+.index-links a[aria-current] {
+  color: var(--accent);
+}
+@media (max-width: 700px) {
+  .index-links {
+    grid-template-columns: 1fr;
+    font-size: clamp(2.3rem, min(14vw, 9svh), 5.5rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #site-index summary span::before,
+  #site-index summary span::after {
+    transition: transform 0.36s var(--settle);
+  }
+  #site-index[open] .index-links {
+    animation: index-fade 0.3s both;
+  }
+  #site-index[open] .index-links div {
+    animation: index-rise 0.6s var(--settle) both;
+  }
+  #site-index[open] .index-links div + div {
+    animation-delay: 70ms;
+  }
+  .index-links a:is(:hover, :focus-visible) {
+    transform: translateX(0.12em);
+  }
+  @keyframes index-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes index-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.5em);
+    }
+  }
+}

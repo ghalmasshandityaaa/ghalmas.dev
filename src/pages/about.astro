@@ -1,0 +1,16 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { AUTHOR_NAME } from '@features/layout/constants/author-name.constant';
+import Cover from '@features/about/components/Cover.astro';
+import History from '@features/about/components/History.astro';
+---
+
+<Layout
+  title={`About ${AUTHOR_NAME}`}
+  description="I’m Ghalmas, a senior backend engineer in Jakarta. Here’s how I went from checking customer records to building software for the stock market."
+>
+  <main>
+    <Cover />
+    <History />
+  </main>
+</Layout>

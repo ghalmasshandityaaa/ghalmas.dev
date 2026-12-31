@@ -1,21 +1,34 @@
 ---
-import Overture from '@features/overture/components/Overture.astro';
-import HeroIntro from './HeroIntro.astro';
-import LocalPlace from './LocalPlace.astro';
-import ScrollHint from './ScrollHint.astro';
-import '@shared/styles/page-ends.css';
+import Portrait from './Portrait.astro';
 import '../styles/hero.css';
-import '../styles/hero-captions.css';
-import '../styles/hero-motion.css';
 ---
 
-<section data-hero aria-labelledby="name">
-  <HeroIntro />
-  <div data-overture>
-    <Overture />
+<section class="hero" aria-labelledby="name">
+  <div class="hero-art">
+    <Portrait />
   </div>
-  <div class="hero-ends">
-    <ScrollHint />
-    <LocalPlace />
+  <div class="hero-intro">
+    <div class="hero-signature">
+      <h1 id="name">
+        <span>Ghalmas</span> <span>Shanditya</span> <span>Putra Agung</span>
+      </h1>
+    </div>
+    <p class="hero-role">Senior Backend Engineer</p>
+    <p class="hero-focus">I build systems for real-time market data and payments.</p>
+    <div class="hero-actions">
+      <a class="hero-work" href="/work/">
+        View work
+        <svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true">
+          <path d="M1 10h29m-9-9 9 9-9 9"></path>
+        </svg>
+      </a>
+      <a class="hero-scroll" href="#experience">
+        <svg viewBox="0 0 16 24" width="16" height="24" aria-hidden="true">
+          <path d="M8 1v21m-7-7 7 7 7-7"></path>
+        </svg>
+        Experience
+      </a>
+    </div>
   </div>
+  <p class="hero-place">Jakarta, Indonesia</p>
 </section>

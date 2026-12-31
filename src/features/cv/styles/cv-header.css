@@ -16,7 +16,7 @@ main button {
 main button,
 main a {
   padding: 0.6em 0;
-  text-decoration: underline var(--red);
+  text-decoration: underline var(--accent);
   text-underline-offset: 0.22em;
 }
 main button:hover,
