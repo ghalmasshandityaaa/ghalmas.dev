@@ -1,86 +1,89 @@
 import { expect, test } from 'bun:test';
-import { path } from '@features/flight/render/path';
-import { breeze, Star } from '@features/flight/render/star';
+import { animateEnding } from '@features/flight/ending/tide';
+import { paths } from '@features/flight/render/path';
+import { Star } from '@features/flight/render/star';
 import type { Cloud } from '@features/flight/types';
+import { at } from '@shared/lib/at';
 
+const count = 1536;
+const frame = paths(count);
 const view = { width: 390, height: 844, time: 2 };
-const pose: Cloud = {
-  kind: 'diagram',
-  points: new Float32Array([0.2, 0.3, 1, 0, 0.7, 0.3, 1, 0, 0.25, 0.75, 0.5, 1]),
-  box: { x: 20, y: 250, width: 320, height: 400 },
-  lens: { x: 120, y: 70, width: 20 },
-};
-const other = { ...pose, box: { ...pose.box, y: 950 } };
+const kinds: Cloud['kind'][] = ['hero', 'market', 'payments', 'warehouse', 'meeting', 'wages'];
+const poses = kinds.map<Cloud>((kind, index) => {
+  const cloud = {
+    kind,
+    points: new Float32Array(count * 4),
+    box: { x: 20, y: 250 - index * 15, width: 320, height: 300 },
+    lens: { x: 120, y: 70, width: 20 },
+  };
+  for (let i = 0; i < count; i++) cloud.points.set([i / count, 0.75, 0.5, 1], i * 4);
+  return cloud;
+});
+const sea: Cloud = { ...at(poses, 0), points: new Float32Array(count * 4), kind: 'tide' };
+animateEnding(sea, view.time);
+poses.push(sea, sea, sea);
 
-function project(leg: number, mix: number, index: number, reverse = false): Star {
-  const from = reverse ? other : pose;
-  const to = reverse ? pose : other;
-  const dot = new Star(index);
-  path({ leg, mix, from, to }, view)(dot, index * 4);
-  return dot;
+function layers(leg: number, mix: number) {
+  const shot = { from: at(poses, leg), to: at(poses, leg + 1), leg, mix };
+  const { sky, land, subject } = frame(view, shot);
+  return [sky, land, subject];
 }
 
-test('adjacent legs share the exact pose, including the pulse and Earth', () => {
-  for (let leg = 1; leg <= 12; leg++) {
-    for (const i of [0, 1, 2]) {
-      expect(project(leg, 0, i)).toEqual(project(leg - 1, 1, i, true));
+function project(leg: number, mix: number, index: number) {
+  return layers(leg, mix).map((place) => {
+    if (!place) return;
+    const dot = new Star(index);
+    place(dot, index * 4);
+    return dot;
+  });
+}
+
+test('adjacent legs share each projection, from the first work signal to the grove', () => {
+  for (let leg = 1; leg <= 7; leg++) {
+    if (leg <= 5) expect(project(leg, 0, 1)[2]?.light).toBeGreaterThan(0);
+    for (const i of [1, 9, 840]) expect(project(leg, 0, i)).toEqual(project(leg - 1, 1, i));
+  }
+});
+
+test('the glint sits on the lens and the portrait expands around it', () => {
+  const dot = new Star(1);
+  layers(0, 0)[2]?.(dot, 4);
+  expect(Math.abs(dot.x - 120)).toBeLessThan(10);
+  expect(Math.abs(dot.y - 320)).toBeLessThan(3);
+  expect(dot.accent).toBe(1);
+  expect(project(0, 0.18, 2)[2]?.y).toBeGreaterThan(475);
+});
+
+test('the sky and the grove are continuous across both sides of the blend', () => {
+  for (const p of [0.4, 5.98, 6.3, 6.4, 6.5, 6.52, 7.2]) {
+    const leg = Math.floor(p);
+    // A stone, a rock and a grain of haze.
+    for (const index of [14, 840, 1400]) {
+      const [a, b] = [-1e-7, 1e-7].map((step) => project(leg, p - leg + step, index)[leg ? 1 : 0]);
+      if (!a || !b) throw new Error('Missing projection');
+      expect(a.light).toBeCloseTo(b.light, 4);
+      // Grains may change places only while they are dark.
+      if (a.light > 1e-4) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeLessThan(0.01);
     }
-    expect(project(leg, 0, 2)).toMatchObject({ x: 100, y: 550, light: 0.5, accent: 1 });
   }
 });
 
-test('the glint sits on the measured lens, then expands as the camera pushes in', () => {
-  const glint = project(0, 0, 1);
-  expect(Math.abs(glint.x - 120)).toBeLessThan(10);
-  expect(Math.abs(glint.y - 320)).toBeLessThan(3);
-  expect(glint.accent).toBe(1);
-  expect(project(0, 0.1, 2).y).toBeGreaterThan(project(0, 0, 2).y);
-});
-
-test('the leading signal stays connected through the camera cuts', () => {
-  for (const [leg, edge] of [
-    [0, 0.38],
-    [0, 0.65],
-    [2, 0.35],
-    [5, 0.61],
-    [6, 0.5],
-  ] as const) {
-    const a = project(leg, edge - 1e-7, 1);
-    const b = project(leg, edge + 1e-7, 1);
-    expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeLessThan(0.01);
-    expect(a.light).toBeGreaterThan(0);
+test('the shared sky, planet, grove and tide stay lit between stops and retrace on reverse', () => {
+  const before = project(6, 0.58, 12);
+  const dot = new Star(1);
+  for (const p of [
+    0.42, 0.65, 1.5, 3, 5.35, 5.7, 5.98, 6.3, 6.4, 6.5, 6.58, 6.92, 7.2, 7.65, 7.85,
+  ]) {
+    let lit = 0;
+    layers(Math.floor(p), p % 1).forEach((place) => {
+      if (!place) return;
+      for (let i = 0; i < count; i++) {
+        place(dot, i * 4);
+        const { x, y, light } = dot;
+        if (x > 0 && x < view.width && y > 0 && y < view.height && light > 0.05) lit++;
+      }
+    });
+    expect(lit).toBeGreaterThan(5);
   }
-});
-
-test('packets run in the gutter between live diagrams and settle on the next model', () => {
-  expect(project(8, 0.09, 1)).toEqual(project(8, 0, 1));
-  expect(project(8, 0.91, 1)).toEqual(project(8, 1, 1));
-  const packet = project(8, 0.5, 1);
-  expect(packet.x).toBeLessThan(pose.box.x);
-  expect(packet.y).toBeGreaterThan(pose.box.y + pose.box.height);
-  expect(packet.light).toBeGreaterThan(0);
-});
-
-test('the pointer clears even the exact center, stirs held dots and leaves a fading wake', () => {
-  const dot = new Star(27);
-  const hover = (force: number, time: number, x = 0) => {
-    dot.x = x;
-    dot.y = 0;
-    breeze({ x: 0, y: 0, force }, { ...view, time }, 0.1)(dot);
-    return Math.hypot(dot.dx, dot.dy);
-  };
-  expect(hover(1, 0, 120)).toBe(0);
-  const neighbor = new Star(9);
-  neighbor.x = 20;
-  breeze({ x: 0, y: 0, force: 1 }, view, 0.1)(neighbor);
-  expect(neighbor.x).toBeGreaterThan(20);
-  expect(hover(1, 0.1)).toBeGreaterThan(0);
-  const angle = Math.atan2(dot.dy, dot.dx);
-  const peak = hover(1, 1);
-  expect(Math.atan2(dot.dy, dot.dx)).not.toBeCloseTo(angle);
-  const wake = hover(0, 1.1);
-  expect(wake).toBeGreaterThan(0);
-  expect(wake).toBeLessThan(peak);
-  for (let i = 0; i < 20; i++) hover(0, 1.2 + 0.1 * i);
-  expect(Math.hypot(dot.dx, dot.dy)).toBeLessThan(0.001);
+  expect(project(6, 0.58, 12)).toEqual(before);
 });

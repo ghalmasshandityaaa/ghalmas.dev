@@ -11,16 +11,7 @@ export interface Cloud {
   box: Box;
   /** Portrait coordinates in the same unscrolled space as the hero. */
   lens?: { x: number; y: number; width: number };
-  kind:
-    | 'hero'
-    | 'market'
-    | 'payments'
-    | 'warehouse'
-    | 'meeting'
-    | 'wages'
-    | 'title'
-    | 'diagram'
-    | 'tide';
+  kind: 'hero' | 'market' | 'payments' | 'warehouse' | 'meeting' | 'wages' | 'tide';
 }
 
 export interface Shot {

@@ -1,30 +1,33 @@
 import { FrameLoop } from '@shared/dom/frame-loop';
 import { sequence } from './sequence';
+import { topics } from './topics';
 
 export function runSystems(root: HTMLElement): void {
-  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 36rem)');
-  const update = sequence(root);
+  const page = document.documentElement;
+  const navigate = topics(root);
+  const paint = sequence(root);
   let visible = false;
   const loop = new FrameLoop(() => {
-    if (visible) update(motion.matches);
+    if (visible && page.hasAttribute('data-flight')) paint();
     return false;
   });
-  function request(): void {
-    if (visible) loop.request();
+  function enhance(): void {
+    const active = page.hasAttribute('data-flight');
+    navigate(active);
+    if (active) paint();
   }
-  function resize(): void {
-    root.toggleAttribute('data-motion', motion.matches);
-    request();
-  }
+  new MutationObserver(enhance).observe(page, { attributeFilter: ['data-flight'] });
   new IntersectionObserver((entries) => {
     visible = entries.some((entry) => entry.isIntersecting);
-    root.toggleAttribute('data-visible', visible);
-    request();
+    if (visible) loop.request();
   }).observe(root);
-  new ResizeObserver(resize).observe(root);
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', resize);
-  motion.addEventListener('change', resize);
-  void document.fonts.ready.then(request);
-  resize();
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (visible) loop.request();
+    },
+    { passive: true },
+  );
+  window.addEventListener('resize', loop.request);
+  enhance();
 }

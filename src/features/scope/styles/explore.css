@@ -1,0 +1,168 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-flight-layout] #systems {
+    height: 230svh;
+    padding: 0;
+    scroll-margin-top: calc(-1 * var(--header-height));
+  }
+  html[data-flight-layout] #systems > article,
+  html[data-flight-layout] #systems header::before {
+    display: none;
+  }
+  html[data-flight-layout] #systems header {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: block;
+    text-align: center;
+    pointer-events: none;
+    opacity: var(--light, 0);
+    translate: 0 var(--shift, 0);
+    text-shadow:
+      0 1px 3px var(--paper),
+      0 0 8px var(--paper),
+      0 0 14px var(--paper);
+  }
+  html[data-flight] #systems header > div {
+    position: absolute;
+    inset: 17dvh 0 auto;
+    translate: 0 -50%;
+  }
+  html[data-flight] #systems h2 {
+    font-size: clamp(2rem, min(9vw, 6.6dvh), 5rem);
+    font-weight: 540;
+  }
+  html[data-flight] #systems .system-hint {
+    display: block;
+    margin: 0.55em auto 0;
+    font-size: clamp(0.9rem, 1.15vw, 1.25rem);
+  }
+  html[data-flight] #systems nav {
+    position: absolute;
+    inset: 0;
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 100%;
+    justify-items: center;
+    gap: 0;
+    font-size: clamp(1rem, 1.72vw, 2.25rem);
+    font-weight: 580;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  html[data-flight] #systems nav a {
+    position: relative;
+    top: 42%;
+    translate: 0 -50%;
+    width: 86%;
+    height: 34%;
+    min-height: 44px;
+    justify-content: center;
+  }
+  html[data-flight] #systems nav a:is(:first-child, :last-child) {
+    top: 56.5%;
+  }
+  html[data-flight] #systems nav a:is(:nth-child(2), :nth-child(5)) {
+    top: 48%;
+  }
+  html[data-flight] #systems header[data-selectable] a {
+    pointer-events: auto;
+  }
+  html[data-flight] #systems nav span {
+    transition:
+      color 180ms,
+      scale 350ms var(--settle);
+    background: radial-gradient(ellipse closest-side, #08090add, transparent);
+  }
+  html[data-flight] #systems nav a:is(:hover, :focus-visible) span {
+    color: var(--accent);
+    scale: 1.1;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  @media (width < 760px), (aspect-ratio < 21/20) {
+    html[data-flight] #systems nav {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 50%);
+      font-size: clamp(0.94rem, 4.35vw, 1.65rem);
+    }
+    html[data-flight] #systems nav a:nth-child(-n + 3) {
+      top: 71%;
+      height: 37%;
+    }
+    html[data-flight] #systems nav a:nth-child(n + 4) {
+      top: 18.8%;
+      height: 37%;
+    }
+  }
+  @media (max-height: 34rem) {
+    html[data-flight] #systems header > div {
+      top: 21dvh;
+    }
+    html[data-flight] #systems h2 {
+      font-size: clamp(1.5rem, 6dvh, 2rem);
+    }
+    html[data-flight] #systems .system-hint {
+      position: absolute;
+      inset: 61dvh 0 auto;
+      color: var(--ink);
+    }
+  }
+
+  html[data-flight]:has(#systems dialog[open]) {
+    overflow: hidden;
+  }
+  #systems dialog {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0 var(--gutter);
+    border: 0;
+    color: var(--ink);
+    background: transparent;
+    overscroll-behavior: contain;
+  }
+  #systems dialog::backdrop {
+    background: #08090af7;
+  }
+  #systems dialog button {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    height: var(--header-height);
+    margin-left: auto;
+    border: 0;
+    padding: 0;
+    background: var(--paper);
+    font-weight: 540;
+  }
+  #systems dialog button:is(:hover, :focus-visible),
+  #systems dialog button svg {
+    color: var(--accent);
+  }
+  #systems dialog article {
+    min-height: calc(100dvh - var(--header-height));
+    padding-block: 1rem max(1.5rem, 5dvh);
+    scroll-margin: 0;
+  }
+}
+
+@media print {
+  #systems dialog[open] {
+    display: contents;
+  }
+  #systems dialog::backdrop {
+    background: transparent;
+  }
+  #systems dialog button {
+    display: none;
+  }
+  #systems article {
+    break-inside: avoid;
+  }
+}

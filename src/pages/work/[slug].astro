@@ -1,7 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Layout from '@layouts/Layout.astro';
-import Field from '@features/work/components/Field.astro';
+import Art from '@features/work/components/Art.astro';
+import { scenes } from '@features/work/data/scenes';
 import { studies, type Study } from '@features/work/data/studies';
 import '@features/work/styles/study.css';
 
@@ -18,57 +19,75 @@ interface Props {
 
 const { study, next } = Astro.props;
 const { title, lead, job } = study;
+const shapes = scenes[study.slug];
 ---
 
 <Layout title={`${title} at ${job.name} — Ghalmas Shanditya Putra Agung`} description={lead}>
   <main class="work-study">
     <article>
-      <header>
-        <a href="/work/">
-          <svg viewBox="0 0 32 24" aria-hidden="true">
-            <path d="M12 3 3 12l9 9M3 12h26"></path>
-          </svg>
-          All work
-        </a>
-        <h1>{title}</h1>
-        <p>{lead}</p>
-        <p class="work-role">
-          <strong>{job.name}</strong>
-          {job.role}
-          <br />
-          {job.dates}
-        </p>
+      <header class="work-scene work-opening">
+        <Art shape={study.slug} />
+        <div class="work-copy">
+          <a class="work-back" href="/work/">
+            <svg viewBox="0 0 32 24" aria-hidden="true">
+              <path d="M12 3 3 12l9 9M3 12h26"></path>
+            </svg>
+            All work
+          </a>
+          <h1>{title}</h1>
+          <p>{lead}</p>
+          <p class="work-role">
+            <strong>{job.name}</strong>
+            {job.role}
+            <br />
+            {job.dates}
+            <br />
+            {study.caption}
+          </p>
+        </div>
       </header>
-      <Field {study} />
-      <div class="work-story">
-        <section>
+      <section class="work-scene work-flip">
+        <Art shape={shapes.problem} />
+        <div class="work-copy">
           <h2>{study.problemTitle}</h2>
           <p>{study.constraint}</p>
-        </section>
-        <section>
+        </div>
+      </section>
+      <section class="work-scene work-wide">
+        <Art shape={shapes.decision} />
+        <div class="work-copy">
           <h2>{study.decisionTitle}</h2>
           <p>{study.decision}</p>
-        </section>
-        <section class="work-result">
+        </div>
+      </section>
+      <section class="work-scene work-result">
+        <Art shape={shapes.outcome} />
+        <div class="work-copy">
           <h2>{study.outcome}</h2>
           <p>{study.result}</p>
-        </section>
-        <section class="work-tools">
+        </div>
+      </section>
+      <section class="work-scene work-flip work-tools">
+        <Art shape={shapes.tools} />
+        <div class="work-copy">
           <h2>Technology</h2>
           <p>{study.stack}</p>
-        </section>
-      </div>
+        </div>
+      </section>
     </article>
-    <nav aria-label="More work">
-      <a href={`/work/${next.slug}/`}>
-        <span>Next project · {next.job.name}</span>
-        <span class="work-next">
-          {next.title}
-          <svg viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M4 36 35 5M5 5h30v30"></path>
-          </svg>
-        </span>
-      </a>
+    <nav class="work-scene" aria-label="More work">
+      <Art shape={next.slug} />
+      <div class="work-copy">
+        <a href={`/work/${next.slug}/`}>
+          <span>Next project · {next.job.name}</span>
+          <span class="work-next">
+            {next.title}
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M4 36 35 5M5 5h30v30"></path>
+            </svg>
+          </span>
+        </a>
+      </div>
     </nav>
   </main>
 </Layout>

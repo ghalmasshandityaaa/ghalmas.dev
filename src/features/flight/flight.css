@@ -10,9 +10,6 @@
   html[data-flight-layout] .hero {
     margin-block-end: 90svh;
   }
-  html[data-flight-layout] #systems:not([data-motion]) header {
-    margin-block-end: var(--spread);
-  }
   html[data-flight-layout] #flight {
     display: block;
     position: fixed;
@@ -30,18 +27,12 @@
   html[data-flight] .hero-signature h1,
   html[data-flight] .hero-art [data-portrait] img,
   html[data-flight] #experience .chapter-art,
-  html[data-flight] #systems .model,
-  html[data-flight] #systems:not([data-motion]) h2,
   html[data-flight] #contact .tidal-field {
     opacity: 0;
   }
-  html[data-flight] #experience.screening .chapter-art,
-  html[data-flight] #systems :is(.station, .model) {
+  html[data-flight] #experience.screening .chapter-art {
     transform: none !important;
     transition: none;
-  }
-  html[data-flight] #systems[data-motion] h2 {
-    opacity: clamp(0, calc(1 - var(--open) * 16), 1);
   }
 
   html[data-flight] .hero :is(.hero-role, .hero-focus, .hero-actions > a, .hero-place) {
@@ -62,16 +53,9 @@
     opacity: 1;
     transform: none;
   }
-  html[data-flight]
-    :is(.hero-intro, .chapter-copy, .system-caption, #experience nav, #systems nav, #contact nav) {
+  html[data-flight] :is(.hero-intro, .chapter-copy, #experience nav, #contact nav) {
     text-shadow:
       0 1px 4px var(--paper),
       0 0 12px var(--paper);
-  }
-  html[data-flight] #systems .station text {
-    paint-order: stroke;
-    stroke: var(--paper);
-    stroke-width: 3px;
-    stroke-linejoin: round;
   }
 }

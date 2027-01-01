@@ -6,7 +6,9 @@ import type { Cloud } from '../types';
 export function space(active: boolean): void {
   const root = document.documentElement;
   if (root.hasAttribute('data-flight-layout') === active) return;
-  const landmarks = document.querySelectorAll('#experience, #systems article:first-of-type');
+  const keep = fragment();
+  const position = scrollY;
+  const landmarks = document.querySelectorAll('#experience, #systems, #contact');
   const current = Array.from(landmarks).findLast(
     (node) => node.getBoundingClientRect().top < innerHeight / 2,
   );
@@ -22,6 +24,7 @@ export function space(active: boolean): void {
     const top = current.getBoundingClientRect().top - before;
     if (top) window.scrollBy({ top, behavior: 'instant' });
   }
+  keep(position);
 }
 
 export function chapterStops(): number[] {

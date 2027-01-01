@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { order, sample } from '@features/flight/opening/ink';
 import { animate, type Subject } from '@features/flight/opening/motion';
 import { place } from '@features/flight/opening/print';
+import { cosine, orbits, sine, squash } from '@features/journey/lib/orbits';
 
 test('only visible ink becomes dots, weighted by the mask and retaining the accent tint', () => {
   const data = new Uint8ClampedArray([
@@ -49,4 +50,25 @@ test('the market mask reveals the next quote and scrubbing restores the original
   expect(points).toEqual(initial);
   animate(subject, 0);
   expect(points).toEqual(initial);
+});
+
+test('all 30 installments stay on their inclined tracks when the middle orbit reverses', () => {
+  expect(orbits.reduce((total, ring) => total + ring.days, 0)).toBe(30);
+  const points = new Float32Array(4);
+  const dots = new Float32Array(4);
+  const subject: Subject = {
+    cloud: { kind: 'payments', points, box: { x: 0, y: 0, width: 760, height: 560 } },
+    moving: { slots: new Uint32Array([0]), dots, coverage: 1 },
+    span: 1,
+  };
+  for (const { radius, period } of orbits) {
+    dots[0] = (380 + cosine * radius) / 760;
+    dots[1] = (280 + sine * radius) / 560;
+    animate(subject, Math.abs(period) / 4);
+    const projected = Math.sign(period) * radius * squash;
+    expect((points[0] ?? 0) * 760).toBeCloseTo(380 - sine * projected);
+    expect((points[1] ?? 0) * 560).toBeCloseTo(280 + cosine * projected);
+    animate(subject, 0);
+    expect(points).toEqual(dots);
+  }
 });

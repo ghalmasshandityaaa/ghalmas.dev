@@ -1,0 +1,120 @@
+/* Each chapter pins one screen while its particle shape holds, then lets the next one form. */
+.chapter {
+  --art: 0;
+  --clear: 0 0 0.3em var(--paper), 0 0 0.7em var(--paper);
+  position: relative;
+  overflow-x: clip;
+}
+.chapter .scene {
+  position: relative;
+  display: grid;
+  min-height: max(100svh, 640px);
+  padding: calc(var(--header-height) * 1.5 + 1svh) var(--gutter) max(5svh, 32px);
+}
+.chapter .art {
+  position: absolute;
+  inset: var(--art);
+  pointer-events: none;
+}
+.chapter :is(h2, .copy) {
+  position: relative;
+}
+.chapter h2 {
+  font-size: clamp(3.25rem, 6.4vw, 8rem);
+  font-weight: 540;
+  letter-spacing: -0.055em;
+  word-spacing: 0.05em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+.chapter .copy {
+  display: grid;
+  gap: 1rem clamp(2rem, 4vw, 5rem);
+  align-items: start;
+}
+.chapter .copy p {
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.4rem);
+  line-height: 1.5;
+  color: #c9c9c8;
+  text-shadow: var(--clear);
+  text-wrap: pretty;
+}
+.chapter .copy p + p {
+  margin-top: 0.6rem;
+}
+.chapter .copy .when {
+  font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+  color: var(--accent);
+}
+.chapter .copy a {
+  display: inline-block;
+  padding-block: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.34em;
+  text-shadow: var(--clear);
+}
+.chapter .copy a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+/* One drawing per scene, for readers who ask for less motion. */
+.still {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+html[data-stage] .still {
+  display: none;
+}
+@media (width >= 1100px) and (height >= 640px) {
+  html[data-stage] .chapter {
+    height: 165svh;
+  }
+  html[data-stage] .chapter .scene {
+    position: sticky;
+    top: 0;
+  }
+}
+@media (width < 1100px) {
+  .chapter .scene {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 1.25rem;
+    padding-block: 3rem;
+  }
+  .chapter .art {
+    position: relative;
+    inset: auto;
+    height: clamp(320px, 47svh, 460px);
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .chapter h2 {
+    font-size: clamp(2.9rem, 14vw, 5rem);
+  }
+  .chapter .copy {
+    gap: 1.25rem;
+  }
+}
+@media print {
+  .still,
+  .chapter .art {
+    display: none;
+  }
+  .chapter :is(.scene, .copy) {
+    display: block;
+  }
+  .chapter .copy > * {
+    margin-top: 0.75rem;
+  }
+  .chapter .scene {
+    min-height: 0;
+    padding-block: 1rem;
+  }
+  .chapter .copy p {
+    color: inherit;
+    text-shadow: none;
+  }
+}

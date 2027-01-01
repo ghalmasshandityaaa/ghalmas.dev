@@ -6,14 +6,14 @@ export function seaLevel(box: Box): void {
   const invitation = requireElement('#invitation').getBoundingClientRect();
   box.x = field.left;
   box.width = field.width;
-  box.y = Math.max(field.top, field.bottom - innerHeight);
+  const top = Math.max(field.top, field.bottom - innerHeight);
+  box.y = top + scrollY - (document.documentElement.scrollHeight - innerHeight);
   // Lay the bright folds above the invitation. Only the thin lower fringe reaches the type.
-  box.height = Math.max(invitation.top + invitation.height * 0.42 - box.y, innerHeight * 0.58);
+  box.height = Math.max(invitation.top + invitation.height * 0.42 - top, innerHeight * 0.58);
 }
 
 // Each row traces one depth contour. Opposing swells fold the sheet into moving ridges.
 export function animateEnding(cloud: Cloud, time: number): void {
-  if (cloud.kind !== 'tide') return;
   const { points, box } = cloud;
   const count = points.length / 4;
   const rows = Math.ceil(Math.sqrt((count * box.height) / box.width));

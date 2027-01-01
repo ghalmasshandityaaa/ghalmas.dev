@@ -1,0 +1,47 @@
+---
+// One fan's video window: an abstract sign of who is watching, never a face.
+import { tile } from '../../lib/call';
+
+interface Props {
+  glyph: number;
+  scale: number;
+  light: number;
+  delay: number;
+}
+
+const { glyph, scale, light, delay } = Astro.props;
+---
+
+<g
+  class="call-depth"
+  transform={`scale(${scale})`}
+  opacity={light}
+  style={`--delay:${delay}s`}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="3"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect
+    class="paper"
+    x={-tile.width / 2}
+    y={-tile.height / 2}
+    width={tile.width}
+    height={tile.height}
+    rx="10"
+  ></rect>
+  <path d="M-37 21H-12" />
+  <circle class="accent" cx="35" cy="21" r="4.5" fill="currentColor" stroke="none"></circle>
+  {glyph === 0 && (
+    <path class="accent" fill="currentColor" d="M0 13C-26 -3 -17 -26 0 -13C17 -26 26 -3 0 13Z" />
+  )}
+  {glyph === 1 && <path class="light" d="M-11 -20L17 -5 -11 10Z" />}
+  {glyph === 2 && <path stroke-width="5" d="M-24 -8V-1M-12 -17V8M0 -22V13M12 -14V5M24 -9V0" />}
+  {glyph === 3 && (
+    <>
+      <circle class="light" cy="-5" r="11" />
+      <path d="M-21 -17Q-29 -5 -21 7M21 -17Q29 -5 21 7" />
+    </>
+  )}
+</g>

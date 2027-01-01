@@ -1,107 +1,123 @@
 .work-index {
-  display: grid;
-  grid-template-columns: 52% 48%;
-  grid-template-rows: auto auto;
-  align-content: center;
-  padding: max(108px, 12svh) var(--gutter) max(48px, 6svh);
-  min-height: 100svh;
+  overflow-x: clip;
 
   h1 {
-    align-self: end;
+    margin-bottom: clamp(20px, 3.6svh, 56px);
     font-size: clamp(2.1rem, 3.7vw, 4.25rem);
     font-weight: 520;
     line-height: 1.2;
     letter-spacing: -0.055em;
-    margin-bottom: clamp(24px, 4.2svh, 72px);
   }
 
-  .work-field {
-    grid-area: 1 / 2 / 3;
-    align-self: center;
+  .work-opening .work-copy {
+    width: fit-content;
+    max-width: none;
   }
 
   nav {
-    z-index: 1;
-    align-self: start;
-    font-size: clamp(2.5rem, min(6.3vw, 11svh), 9rem);
+    font-size: clamp(2.5rem, min(5.9vw, 11svh), 8.5rem);
+    font-weight: 550;
     line-height: 1.095;
     letter-spacing: -0.064em;
-    font-weight: 550;
   }
 
   nav a {
+    width: fit-content;
+    white-space: nowrap;
+  }
+
+  nav a,
+  h2 a {
     display: flex;
     align-items: center;
     min-height: 44px;
-    width: fit-content;
-    white-space: nowrap;
+  }
+
+  nav:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) {
     color: #979798;
   }
 
-  nav svg {
+  a svg {
+    flex: none;
     width: 0.44em;
     margin: 0.1em 0 0 0.22em;
     color: var(--accent);
     stroke-width: 3;
+  }
+
+  nav svg {
     opacity: 0;
     transform: translate(-25%, 25%);
   }
 
-  nav :is([data-active], :focus-visible, :hover) {
-    color: var(--ink);
-  }
-
-  a:is([data-active], :focus-visible, :hover) svg {
+  nav a:is(:focus-visible, :hover) svg {
     opacity: 1;
     transform: none;
   }
 
+  h2 {
+    font-size: clamp(3rem, min(6.4vw, 13svh), 9rem);
+    font-weight: 560;
+    line-height: 0.98;
+    letter-spacing: -0.066em;
+  }
+
+  h2 a {
+    width: fit-content;
+  }
+
+  h2 a:is(:hover, :focus-visible) {
+    color: var(--accent);
+  }
+
+  .work-lead {
+    max-width: 24em;
+    margin-top: clamp(20px, 3.4svh, 44px);
+    font-size: clamp(1.25rem, 1.75vw, 2.1rem);
+    line-height: 1.34;
+    letter-spacing: -0.033em;
+    text-wrap: pretty;
+  }
+
+  .work-role {
+    margin-top: clamp(18px, 3svh, 36px);
+    color: var(--muted);
+    font-size: clamp(1rem, 1.1vw, 1.3rem);
+    line-height: 1.5;
+  }
+
+  strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 550;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    nav a,
-    nav svg {
+    a,
+    a svg {
       transition:
         opacity 220ms,
         transform 380ms cubic-bezier(0.2, 0.7, 0, 1),
         color 260ms;
     }
-    nav a {
-      animation: work-arrive 750ms cubic-bezier(0.22, 0.75, 0, 1) backwards;
-    }
-    nav a:nth-child(2) {
-      animation-delay: 55ms;
-    }
-    nav a:nth-child(3) {
-      animation-delay: 110ms;
-    }
-    nav a:nth-child(4) {
-      animation-delay: 165ms;
-    }
-    nav a:nth-child(5) {
-      animation-delay: 220ms;
+
+    h2 a:hover svg {
+      transform: translate(12%, -12%);
     }
   }
 
   @media (max-width: 760px) {
-    grid-template-columns: 100%;
-    grid-template-rows: auto auto auto;
-    padding-top: max(84px, 10svh);
     h1 {
-      margin: 0;
+      margin-bottom: 0.3em;
     }
-    .work-field {
-      grid-area: 2 / 1;
-      margin-bottom: clamp(28px, 5svh, 52px);
-    }
-    nav {
-      font-size: min(11.85vw, 4.4rem);
-      line-height: 1.12;
-    }
-  }
-}
 
-@keyframes work-arrive {
-  from {
-    transform: translateY(0.35em);
-    opacity: 0;
+    nav {
+      font-size: min(11.4vw, 4.4rem);
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: min(12vw, 5rem);
+    }
   }
 }

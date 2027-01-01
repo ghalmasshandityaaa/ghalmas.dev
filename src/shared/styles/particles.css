@@ -1,3 +1,21 @@
+/* Full-screen stage from shared/particles/stage.ts, behind the page content. */
+.particle-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+html:not([data-stage]) .particle-stage {
+  display: none;
+}
+@media print {
+  .particle-stage {
+    display: none;
+  }
+}
+
 .particle-source {
   position: relative;
   --bleed-x: min(3.5vw, 44px);

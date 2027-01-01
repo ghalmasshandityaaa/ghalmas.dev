@@ -64,27 +64,34 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  #systems[data-motion] .system-flow g {
-    --draw: clamp(0, calc(1.6 * var(--plot) - 0.1 * var(--step)), 1);
+  #systems dialog[open] .station {
+    animation: system-station 0.5s var(--settle) calc(0.12s * var(--step)) both;
   }
 
-  #systems[data-motion] .station {
-    opacity: calc(0.12 + var(--draw) * 0.88);
-  }
-
-  #systems[data-motion] .conduit {
+  #systems dialog[open] .conduit {
     stroke-dasharray: 1;
-    stroke-dashoffset: calc(1 - var(--draw));
-    opacity: var(--draw);
+    animation: system-route 0.44s var(--settle) calc(0.12s * var(--step)) both;
   }
 
-  #systems[data-motion][data-visible] article[data-live] .signal {
+  #systems dialog[open] .signal {
     display: inline;
     stroke: var(--accent);
     stroke-width: 3;
     stroke-dasharray: 0.065 1;
     animation: system-signal 4.8s linear calc(0.58s * var(--step)) infinite both;
-    opacity: var(--draw);
+  }
+}
+
+@keyframes system-station {
+  from {
+    opacity: 0.12;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes system-route {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 

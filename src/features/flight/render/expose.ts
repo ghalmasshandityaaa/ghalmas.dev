@@ -30,6 +30,8 @@ export function expose(frame: ImageData, scale: number): (dot: Star) => void {
     const y = dot.y * scale;
     if (x < 0 || y < 0 || x >= width - 1 || y >= height - 1) return;
     const light = intensity * dot.light;
+    // None of the four taps could reach the visible threshold, so skip them all.
+    if (light < 0.5) return;
     const ink = inks[Math.round(dot.accent * 255)] ?? 0;
     const left = Math.floor(x);
     const top = Math.floor(y);

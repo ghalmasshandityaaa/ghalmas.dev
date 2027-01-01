@@ -1,7 +1,9 @@
 import { at } from '@shared/lib/at';
+import { ending, landingStops } from '../ending';
+import { animateEnding } from '../ending/tide';
 import { animateOpening } from '../opening';
-import { animateEnding, ending, placeEnding } from '../ending';
 import { renderer } from '../render';
+import { enter, leave, swap } from '../render/journey';
 import type { Shot, Targets } from '../types';
 import { chapterStops, departure, fragment } from './layout';
 import { navigation } from './navigation';
@@ -13,18 +15,11 @@ function measure(first: Targets, last: Targets): (seconds: number) => Shot {
   last.resize();
   const intro = departure(at(first.clouds, 0));
   const clouds = [...first.clouds, ...last.clouds];
-  const chapters = chapterStops();
-  const finalChapter = at(chapters, chapters.length - 1);
-  const stops = [intro.start, ...chapters, ...placeEnding(last, scrollY)];
+  const stops = [intro.start, ...chapterStops(), ...landingStops()];
   let camera = scrollY;
   let shot: Shot | undefined;
-  const firstDiagram = at(stops, chapters.length + 2);
-  let measured = scrollY;
   return (seconds) => {
     const y = scrollY;
-    // On fragment jumps the sticky title may be composed after the scroll event.
-    if (y >= finalChapter && (y < firstDiagram || measured !== y)) placeEnding(last, y);
-    measured = y;
     if (shot && y === camera) return shot;
     intro.move(y);
     camera = follow(camera, y, seconds, innerHeight);
@@ -33,11 +28,12 @@ function measure(first: Targets, last: Targets): (seconds: number) => Shot {
   };
 }
 
-function animate(shot: Shot, boundary: number, time: number) {
-  const from = shot.leg < boundary ? animateOpening : animateEnding;
-  const to = shot.leg + 1 < boundary ? animateOpening : animateEnding;
-  if (shot.mix < 1) from(shot.from, time);
-  if (shot.mix > 0) to(shot.to, time);
+function animate({ leg, mix, from, to }: Shot, time: number) {
+  const p = leg + mix;
+  if (p > 7.2) animateEnding(to, time);
+  if (p <= enter || p >= leave) return;
+  const leaving = leg === 5 || (leg > 0 && mix < swap);
+  animateOpening(leaving ? from : to, time);
 }
 
 export function scene(
@@ -75,7 +71,7 @@ export function scene(
     const shot = read(seconds);
     const time = now / 1000;
     select(shot);
-    animate(shot, first.clouds.length, time);
+    animate(shot, time);
     surface.draw(shot, cursor(seconds), time);
   };
 }

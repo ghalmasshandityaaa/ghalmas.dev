@@ -1,5 +1,7 @@
 import type { Cloud } from '../types';
 import type { Layer } from './ink';
+import { meeting } from './meeting';
+import { payments } from './payments';
 import { exposure } from './print';
 
 export interface Subject {
@@ -23,7 +25,10 @@ function trade({ cloud, moving, span }: Subject, time: number): void {
   }
 }
 
-function rotate({ cloud, moving }: Subject, angle: number, cx: number, cy: number): void {
+function clock({ cloud, moving }: Subject, time: number): void {
+  const angle = (time * Math.PI) / 30;
+  const cx = 307;
+  const cy = 269;
   const c = Math.cos(angle);
   const s = Math.sin(angle);
   let from = 0;
@@ -44,25 +49,21 @@ export function animate(subject: Subject, time: number): void {
     return;
   }
   if (kind === 'payments') {
-    rotate(subject, (time * Math.PI) / 15, 380, 280);
+    payments(subject, time);
     return;
   }
   if (kind === 'wages') {
-    rotate(subject, (time * Math.PI) / 30, 307, 269);
+    clock(subject, time);
+    return;
+  }
+  if (kind === 'meeting') {
+    meeting(subject, time);
     return;
   }
   const lift = (9.5 * Math.cos((time * Math.PI) / 4) - 9.5) / 560;
   let from = 0;
   for (const i of moving.slots) {
-    const y = moving.dots[from + 1] ?? 0;
-    if (kind === 'warehouse') {
-      points[i + 1] = y + lift;
-    } else {
-      const x = moving.dots[from] ?? 0;
-      const bar = Math.round((x * 760 - 309.25) / 4);
-      const scale = 0.615 + 0.385 * Math.cos(((time + bar * 0.143) * Math.PI) / 0.65);
-      points[i + 1] = 316 / 560 + (y - 316 / 560) * scale;
-    }
+    points[i + 1] = (moving.dots[from + 1] ?? 0) + lift;
     from += 4;
   }
 }

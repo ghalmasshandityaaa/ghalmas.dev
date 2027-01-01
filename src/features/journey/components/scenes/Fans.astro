@@ -1,0 +1,48 @@
+---
+import { fanAt, orbit, restAngle, wave } from '../../lib/call';
+import FanTile from './FanTile.astro';
+
+const start = orbit.radius * wave.from;
+const reach = orbit.radius * wave.span;
+const waves = [0.5, 1.5, 2.5].map((n) => ({
+  x: start + (reach * n) / 3,
+  delay: (-wave.period * n) / 3,
+}));
+const fans = Array.from({ length: orbit.fans }, (_, i) => {
+  const angle = restAngle(i);
+  const degrees = (angle * 180) / Math.PI;
+  const { scale, light } = fanAt(angle);
+  return { degrees, scale, light, glyph: i % 4, delay: (-orbit.period * degrees) / 360 };
+});
+---
+
+<g
+  class="call-live"
+  transform={`translate(${orbit.x} ${orbit.y}) scale(1 ${orbit.squash})`}
+  style={`--period:${orbit.period}s;--from:${start}px;--to:${start + reach}px;--wave:${wave.period}s`}
+>
+  <g class="call-orbit">
+    {fans.map(({ degrees, scale, light, glyph, delay }) => (
+      <g transform={`rotate(${degrees})`}>
+        <g class="accent" fill="none" stroke="currentColor" stroke-width="3.5">
+          {waves.map((ripple) => (
+            <path
+              class="call-wave"
+              transform={`translate(${ripple.x})`}
+              style={`--delay:${ripple.delay}s`}
+              d="M-3 -13Q7 0 -3 13"
+              stroke-linecap="round"
+            />
+          ))}
+        </g>
+        <g transform={`translate(${orbit.radius})`}>
+          <g class="call-upright">
+            <g transform={`rotate(${-degrees}) scale(1 ${1 / orbit.squash})`}>
+              <FanTile {glyph} {scale} {light} {delay} />
+            </g>
+          </g>
+        </g>
+      </g>
+    ))}
+  </g>
+</g>

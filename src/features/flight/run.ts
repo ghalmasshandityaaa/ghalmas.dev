@@ -41,6 +41,7 @@ export function run(canvas: HTMLCanvasElement): void {
   let session: AbortController | undefined;
   function stop() {
     session?.abort();
+    session = undefined;
     canvas.hidden = true;
     document.documentElement.removeAttribute('data-flight');
     space(false);

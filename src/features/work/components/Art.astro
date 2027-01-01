@@ -1,0 +1,39 @@
+---
+import { Star } from '@features/flight/render/star';
+import { forms, type Shape } from '../shapes/forms';
+import '../styles/scene.css';
+
+interface Props {
+  shape: Shape;
+}
+
+const { shape } = Astro.props;
+const width = 960;
+const height = 840;
+
+// A still of the same shape, for reduced motion, print and pages without scripts.
+const place = forms[shape]({ left: 0, top: 0, width, height }, { width, height, time: 5 });
+let ink = '';
+let accent = '';
+for (let i = 0; i < 2600; i++) {
+  const dot = new Star(i);
+  place(dot, i * 4);
+  if (dot.light < 0.4) continue;
+  const mark = `M${Math.round(dot.x)} ${Math.round(dot.y)}h0`;
+  if (dot.accent > 0.5) accent += mark;
+  else ink += mark;
+}
+---
+
+<div class="work-art" data-shape={shape} aria-hidden="true">
+  <svg viewBox={`0 0 ${width} ${height}`} fill="none" stroke-width="4" stroke-linecap="round">
+    <path d={ink} stroke="var(--ink)"></path>
+    <path d={accent} stroke="var(--accent)"></path>
+  </svg>
+</div>
+
+<script>
+  import { exhibit } from '../client/exhibit';
+
+  exhibit();
+</script>

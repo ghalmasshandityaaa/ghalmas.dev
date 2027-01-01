@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import { follow, seek } from '@features/flight/control/track';
+import { ending, landing } from '@features/flight/ending';
 import type { Cloud } from '@features/flight/types';
 
 const kinds: Cloud['kind'][] = ['hero', 'market', 'payments', 'warehouse'];
@@ -18,6 +19,20 @@ test('uneven document stops preserve particle identity on chapter jumps and reve
   expect(departure.mix).toBe(0);
   expect(seek(clouds, stops, 2990).mix).toBe(0.5);
   expect(seek(clouds, stops, 2197.75).mix).toBe(0.5);
+});
+
+test('planet aligns to the anchor, grove to sticky release and tide to the document bottom', () => {
+  const route = [...clouds, ...clouds.slice(1, 3), ...ending(10).clouds];
+  const positions = [...stops, 4300, 5350, ...landing(6383.125, 2024, 924, 9339)];
+  const progress = (y: number) => {
+    const shot = seek(route, positions, y);
+    return shot.leg + shot.mix;
+  };
+  expect(progress(6383.125)).toBe(6);
+  expect(progress(7483.125)).toBe(7);
+  expect(progress(8415)).toBe(8);
+  expect(progress(6933.125)).toBe(6.5);
+  expect(progress(6382)).toBeLessThan(6);
 });
 
 test('elastic scrolling and a taller-than-viewport introduction hold the endpoints', () => {

@@ -1,29 +1,19 @@
 .work-study {
-  padding: 0 var(--gutter);
+  overflow-x: clip;
 
-  article {
-    display: grid;
-    grid-template-columns: 52% 48%;
-  }
-
-  header {
-    min-height: 95svh;
-    padding: max(120px, 14svh) 0 8svh;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-  }
-
-  header a {
+  .work-back {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     min-height: 44px;
-    margin-bottom: clamp(28px, 6svh, 100px);
+    margin-bottom: clamp(16px, 4svh, 64px);
   }
 
-  svg {
+  :is(header, nav) .work-copy {
+    max-width: none;
+  }
+
+  .work-copy svg {
     width: 28px;
     fill: none;
     stroke: var(--accent);
@@ -32,7 +22,7 @@
 
   h1,
   .work-next {
-    font-size: min(9vw, 15svh);
+    font-size: min(8.4vw, 15svh);
     font-weight: 560;
     line-height: 0.94;
     letter-spacing: -0.07em;
@@ -40,9 +30,9 @@
   }
 
   header p {
-    margin-top: clamp(24px, 4.4svh, 64px);
-    max-width: min(28em, 92%);
-    font-size: clamp(1.3rem, 1.95vw, 2.5rem);
+    max-width: 24em;
+    margin-top: clamp(20px, 3.6svh, 48px);
+    font-size: clamp(1.25rem, 1.8vw, 2.3rem);
     line-height: 1.32;
     letter-spacing: -0.035em;
     text-wrap: pretty;
@@ -51,8 +41,8 @@
   .work-role {
     color: var(--muted);
     font-size: clamp(1rem, 1.16vw, 1.4rem);
-    letter-spacing: -0.015em;
     line-height: 1.5;
+    letter-spacing: -0.015em;
   }
 
   strong {
@@ -61,52 +51,31 @@
     font-weight: 550;
   }
 
-  .work-field {
-    grid-area: 1 / 2 / 3;
-    align-self: start;
-    position: sticky;
-    top: max(92px, 13svh);
-  }
-
-  .work-story {
-    max-width: min(92%, 42rem);
-  }
-
-  section {
-    padding-block: clamp(42px, 9svh, 120px);
-  }
-
   h2 {
-    font-size: clamp(2rem, 3.2vw, 4rem);
-    font-weight: 540;
-    letter-spacing: -0.055em;
-    line-height: 1.05;
-    text-wrap: balance;
     margin-bottom: 0.5em;
+    font-size: clamp(2.2rem, 4vw, 5rem);
+    font-weight: 540;
+    line-height: 1.02;
+    letter-spacing: -0.058em;
+    text-wrap: balance;
   }
 
   section p {
-    font-size: clamp(1.12rem, 1.4vw, 1.625rem);
+    font-size: clamp(1.1rem, 1.35vw, 1.6rem);
     line-height: 1.55;
     letter-spacing: -0.017em;
     text-wrap: pretty;
-    color: #c5c5c6;
+    color: #d3d3d2;
   }
 
   .work-result h2 {
     font-size: clamp(3rem, 5.45vw, 7rem);
-    letter-spacing: -0.066em;
     line-height: 0.98;
+    letter-spacing: -0.066em;
   }
 
   .work-tools h2 {
     color: var(--accent);
-    font: 0.875rem/1.5 var(--mono);
-    letter-spacing: 0;
-  }
-
-  nav {
-    padding: clamp(64px, 15svh, 200px) 0 clamp(56px, 9svh, 140px);
   }
 
   nav a {
@@ -119,10 +88,9 @@
     align-items: center;
     gap: 0.22em;
     margin-top: 0.2em;
-    font-size: 10.5vw;
   }
 
-  .work-next svg {
+  .work-copy .work-next svg {
     flex: none;
     width: 0.47em;
     stroke-width: 3;
@@ -133,36 +101,17 @@
   }
 
   @media (max-width: 760px) {
-    article {
-      display: block;
-    }
-    header {
-      min-height: auto;
-      padding: 88px 0 0;
-    }
-    header a {
-      margin-bottom: 24px;
-    }
-    h1 {
-      font-size: 17.6vw;
-    }
-    header p,
-    .work-story {
-      max-width: 100%;
-    }
-    .work-field {
-      position: static;
-      margin: 1.5rem 0;
-    }
-    .work-plot {
-      height: 75vw;
-    }
-    section {
-      padding-block: 2.5rem;
-    }
+    h1,
     .work-next {
-      font-size: 11.85vw;
-      margin-top: 0.4em;
+      font-size: min(15vw, 6rem);
+    }
+
+    .work-next {
+      font-size: 11.4vw;
+    }
+
+    .work-back {
+      margin-bottom: 8px;
     }
   }
 
@@ -170,32 +119,27 @@
     a svg {
       transition: transform 340ms cubic-bezier(0.23, 0.82, 0, 1);
     }
-    header a:hover svg {
+
+    .work-back:hover svg {
       transform: translateX(-4px);
     }
+
     nav a:hover svg {
       transform: translate(15%, -15%);
     }
+
     header :is(h1, p) {
       animation: work-rise 800ms cubic-bezier(0.23, 0.82, 0, 1) backwards;
     }
+
     header p {
       animation-delay: 105ms;
     }
-    @supports (animation-timeline: view()) {
-      section,
-      nav {
-        animation: work-rise linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 65%;
-      }
-    }
   }
-}
 
-@keyframes work-rise {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+  @media print {
+    section p {
+      color: var(--ink);
+    }
   }
 }

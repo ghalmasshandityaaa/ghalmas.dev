@@ -1,26 +1,34 @@
 ---
-const voice = Array.from({ length: 37 }, (_, i) => {
-  const height =
-    (10 + 93 * Math.sin((i / 36) * Math.PI) ** 2) * (0.25 + 0.75 * Math.cos(i * 4) ** 2);
-  return { x: 308 + i * 4, y: 316 - height / 2, height };
-});
+// The creator on air, drawn as a microphone inside a radiating spectrum.
+import { voice } from '../../lib/call';
+
+const bars = Array.from({ length: voice.bars }, (_, i) => ({
+  angle: (360 * i) / voice.bars,
+  length: 7 + 21 * Math.cos(i * 0.9) ** 2,
+  delay: -((i * 7) % 11) * 0.083,
+}));
 ---
 
-<g class="accent">
-  <circle class="ping" cx="349" cy="89" r="6" fill="currentColor" />
-  <text class="inscription" x="366" y="94">
-    LIVE
-  </text>
-  {voice.map(({ x, y, height }, i) => (
-    <rect
-      class="voice"
-      x={x}
-      y={y}
-      width="2.5"
-      height={height}
-      rx="1.2"
-      fill="currentColor"
-      style={`--delay:-${i * 0.143}s`}
-    />
+<g fill="none" stroke="currentColor" stroke-linecap="round">
+  <circle cx={voice.x} cy={voice.y} r="47" stroke-width="2" stroke-dasharray="1 6"></circle>
+  <g transform={`translate(${voice.x} ${voice.y})`} stroke-width="5">
+    <rect class="light" x="-16" y="-38" width="32" height="50" rx="16"></rect>
+    <path d="M-16 -22H-4M16 -22H4M-16 -10H-4M16 -10H4" stroke-width="3" />
+    <path d="M-27 -5Q-27 25 0 25Q27 25 27 -5M0 25V38M-15 38H15" />
+  </g>
+</g>
+
+<g
+  class="call-live accent"
+  transform={`translate(${voice.x} ${voice.y})`}
+  stroke="currentColor"
+  stroke-width="4"
+  stroke-linecap="round"
+  style={`--inner:${voice.inner}px`}
+>
+  {bars.map(({ angle, length, delay }) => (
+    <g transform={`rotate(${angle})`}>
+      <path class="call-bar" d={`M${voice.inner} 0h${length}`} style={`--delay:${delay}s`} />
+    </g>
   ))}
 </g>

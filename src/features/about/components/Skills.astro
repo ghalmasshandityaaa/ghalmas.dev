@@ -1,0 +1,65 @@
+---
+import { skills } from '../data/skills';
+import Chapter from './Chapter.astro';
+---
+
+<Chapter id="skills" title="What I build with">
+  <p>The larger the name, the more jobs I’ve used it in. A line joins tools from the same job.</p>
+  <ul role="list">
+    {skills.map(({ name, x, y, jobs }) => (
+      <li style={`left:${x * 100}%;top:${y * 100}%;--jobs:${jobs}`}>
+        {name}
+        <span>, {jobs === 1 ? '1 job' : `${jobs} jobs`}</span>
+      </li>
+    ))}
+  </ul>
+</Chapter>
+
+<style>
+  ul {
+    position: absolute;
+    inset: var(--art);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+  li {
+    position: absolute;
+    translate: -50% calc(0.55em + 10px);
+    font-size: calc(1.2rem + (var(--jobs) - 1) * 0.5rem);
+    font-weight: 540;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: var(--clear);
+  }
+  li:nth-child(10) {
+    color: var(--accent);
+  }
+  li span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  @media (width < 1100px) {
+    ul {
+      position: relative;
+      inset: auto;
+      height: 100%;
+    }
+    li {
+      font-size: calc(0.9rem + (var(--jobs) - 1) * 0.2rem);
+    }
+  }
+  @media print {
+    ul {
+      height: auto;
+    }
+    li {
+      display: inline-block;
+      position: static;
+      translate: none;
+      margin: 0.5rem 1.5rem 0.5rem 0;
+    }
+  }
+</style>

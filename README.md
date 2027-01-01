@@ -13,8 +13,8 @@ Astro builds the portfolio and print-ready CV as static pages. An optional Cloud
 
 ## Pages
 
-- `/` opens with a portrait and name made of particles. Follow the green reflection in the glasses through five projects and out to a network of services. Move the pointer to scatter nearby particles or scroll back to retrace the signal.
-- `/#experience` jumps to five career scenes. `/#systems` goes straight to six interactive architecture diagrams and the closing wave. Reduced motion shows the illustrations without the flight.
+- `/` opens with a portrait and name made of particles. Follow the reflection in the glasses through a nebula to a planet, where six stones sink and a ring of ancient Roman letters lights up among the trees. Move the pointer to scatter nearby particles or scroll back to retrace the journey.
+- `/#experience` jumps to five career scenes. At `/#systems`, select a stone to explore an architecture diagram, or scroll on to the observatory. Each diagram has its own link, such as `/#systems-pricing`. With reduced motion, the illustrations and diagrams appear in reading order.
 - `/about/` describes Ghalmas’s path into backend engineering.
 - `/work/` lists five case studies: `/work/market-data/`, `/work/payments/`, `/work/warehouse/`, `/work/video/`, and `/work/hris/`.
 - `/contact/` offers an inquiry form and profile links.

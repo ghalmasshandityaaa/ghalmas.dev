@@ -1,0 +1,76 @@
+---
+import { GITHUB_URL } from '@features/career/constants/github-url.constant';
+import { LINKEDIN_URL } from '@features/career/constants/linkedin-url.constant';
+import '../styles/chapters.css';
+
+const live = import.meta.env.PUBLIC_CONTACT_MODE === 'live';
+const steps = live
+  ? [
+      'The form checks your name, email address and message.',
+      'Your message is emailed to me.',
+      'I use the address you gave to reply.',
+    ]
+  : [
+      'The form checks your name, email address and message.',
+      'You see a preview. No email is sent, and your message stays in this browser.',
+      'To reach me, copy your message and send it on LinkedIn.',
+    ];
+const profiles = [
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    text: 'You can skip the form and message me directly.',
+    action: 'Message me on LinkedIn',
+    href: LINKEDIN_URL,
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    text: 'The code for this site is on my profile.',
+    action: 'View my GitHub profile',
+    href: GITHUB_URL,
+  },
+];
+---
+
+<section id="what-to-send" class="chapter" aria-labelledby="what-to-send-title" data-still>
+  <div class="screen">
+    <div class="copy">
+      <h2 id="what-to-send-title">What to send</h2>
+      <p>A few sentences are enough to start.</p>
+      <ul>
+        <li>What you’re building, and who will use it</li>
+        <li>What you have now: an idea, a design or a running system</li>
+        <li>Where you think I could help</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="delivery" class="chapter" aria-labelledby="delivery-title" data-still>
+  <div class="screen">
+    <div class="copy">
+      <h2 id="delivery-title">How the form works</h2>
+      <ol>
+        {steps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+{profiles.map(({ id, name, text, action, href }) => (
+  <section id={id} class="chapter" aria-labelledby={`${id}-title`} data-still>
+    <div class="screen">
+      <div class="copy">
+        <h2 id={`${id}-title`}>{name}</h2>
+        <p>{text}</p>
+        <a href={href} rel="me">
+          {action}
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+))}

@@ -1,0 +1,162 @@
+/* A screenful per scene: a large shape on one side and the copy on the other. */
+.work-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  min-height: 130svh;
+  padding: 12svh var(--gutter);
+
+  .work-art {
+    position: absolute;
+    inset: 10svh 0 10svh 40%;
+    pointer-events: none;
+  }
+
+  .work-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .work-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 40rem;
+  }
+
+  /* Loose grains cross the copy between shapes. Dim them there so the text stays readable. */
+  .work-copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -5rem -7rem;
+    background: radial-gradient(closest-side, rgb(8 9 10 / 0.88) 55%, transparent);
+    pointer-events: none;
+  }
+
+  &.work-flip .work-art {
+    inset-inline: 0 40%;
+  }
+
+  &.work-flip .work-copy {
+    grid-column: 2;
+    margin-left: 18%;
+  }
+
+  &.work-opening {
+    min-height: 100svh;
+  }
+
+  &.work-opening .work-art {
+    inset-block: var(--header-height) 0;
+  }
+
+  &.work-wide {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  &.work-wide .work-art {
+    position: relative;
+    inset: auto;
+    flex: none;
+    height: 62svh;
+  }
+
+  &.work-wide .work-copy {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 4vw;
+    max-width: none;
+    margin: 3svh var(--gutter) 0;
+  }
+
+  @media (max-width: 760px) {
+    &,
+    &.work-opening,
+    &.work-wide {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      min-height: 112svh;
+      padding: 4svh 0;
+    }
+
+    &.work-opening {
+      min-height: 100svh;
+      padding-top: var(--header-height);
+    }
+
+    &:is(*, .work-flip, .work-opening, .work-wide) .work-art {
+      position: relative;
+      inset: auto;
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 44svh;
+      max-height: 64svh;
+    }
+
+    .work-art svg {
+      position: absolute;
+      inset: 0;
+    }
+
+    &:is(*, .work-flip, .work-wide) .work-copy {
+      display: block;
+      max-width: none;
+      margin: 2svh var(--gutter) 0;
+    }
+
+    .work-copy::before {
+      inset: -2rem calc(-1 * var(--gutter));
+      background: linear-gradient(
+        transparent,
+        rgb(8 9 10 / 0.82) 3rem calc(100% - 3rem),
+        transparent
+      );
+    }
+  }
+
+  @media print {
+    &,
+    &.work-opening {
+      min-height: auto;
+      padding-block: 2rem;
+      break-inside: avoid;
+    }
+
+    .work-copy::before {
+      display: none;
+    }
+  }
+}
+
+/* The stage draws the live shape in the same box. */
+@media screen {
+  html[data-stage] .work-art svg {
+    visibility: hidden;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .work-scene:not(.work-opening) .work-copy {
+      animation: work-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes work-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}

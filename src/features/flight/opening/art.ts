@@ -7,7 +7,7 @@ export const scenes = [
   ['market', '.quote-tape', 0.7],
   ['payments', '.payment-ring', 0.46],
   ['warehouse', '.warehouse-core', 0.51],
-  ['meeting', '.voice', 0.055],
+  ['meeting', '.call-live', 0.5],
   ['wages', '.clock-hand', 0.012],
 ] as const;
 

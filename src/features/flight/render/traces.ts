@@ -1,4 +1,7 @@
+import { orbit } from '@features/journey/lib/call';
 import { candle, period } from '@features/journey/lib/candle';
+import { feeds } from '@features/journey/lib/feeds';
+import { cosine, orbits, sine, squash } from '@features/journey/lib/orbits';
 import { at } from '@shared/lib/at';
 import { lerp } from './project';
 import type { Star } from './star';
@@ -6,58 +9,54 @@ import type { Star } from './star';
 type Trace = (dot: Star, u: number, lane: number) => void;
 const closes = Array.from({ length: period }, (_, i) => candle(i).close);
 
-// Follow the same 24-unit candlestick pitch and looping tape as the quote layer.
 function market(time: number): Trace {
   const shift = ((time / 52) % 1) * period;
   return (dot, u, lane) => {
-    dot.x = 48 + 664 * u;
+    dot.x = 25 + 710 * u;
     const quote = dot.x / 24 - 0.5 + shift;
     const i = Math.floor(quote);
-    dot.y = lerp(at(closes, i % period), at(closes, (i + 1) % period), quote - i) + lane;
+    const price = lerp(at(closes, i % period), at(closes, (i + 1) % period), quote - i);
+    dot.y = price + lane * (8 + (300 - price) * 0.045);
   };
 }
 
-function wheel(dot: Star, u: number, lane: number): void {
-  const angle = Math.PI * (1 + 2 * u);
-  dot.x = 380 + (226 + lane) * Math.cos(angle);
-  dot.y = 280 + (226 + lane) * Math.sin(angle);
+function payments(dot: Star, u: number): void {
+  const { radius } = at(orbits, Math.floor(dot.grain * orbits.length));
+  const angle = 2 * Math.PI * u;
+  const a = radius * Math.cos(angle);
+  const b = radius * Math.sin(angle) * squash;
+  dot.x = 380 + a * cosine - b * sine;
+  dot.y = 280 + a * sine + b * cosine;
 }
 
-function warehouse(time: number): Trace {
-  const lift = 9.5 * (Math.cos((time * Math.PI) / 4) - 1);
-  return (dot, u, lane) => {
-    // Enter on an application feed, climb the corner and cross the raised lid.
-    if (u < 0.4) {
-      const t = (u / 0.4) * 0.75;
-      dot.x = 80 + t * (357 + t * (75 * t - 6));
-      dot.y = 234 + t * (-114 + t * (306 - 120 * t)) + lane;
-    } else if (u < 0.54) {
-      dot.x = 376;
-      dot.y = lerp(270, 169 + lift, (u - 0.4) / 0.14) + lane;
-    } else {
-      dot.x = 376 + (324 * (u - 0.54)) / 0.46;
-      dot.y = 85 + Math.abs(dot.x - 538) * (84 / 162) + lift + lane;
-    }
-  };
+function warehouse(dot: Star, u: number): void {
+  const { x, y, bend, end } = at(feeds, Math.floor(dot.grain * feeds.length));
+  const t = u * (0.8 - x / 820);
+  const a = 1 - t;
+  const b = 3 * a * a * t;
+  const c = 3 * a * t * t;
+  dot.x = a ** 3 * (x + 26) + b * (x + 145) + c * 316 + t ** 3 * 506;
+  dot.y = a ** 3 * (y - 3) + b * (y - 41) + c * bend + t ** 3 * end;
 }
 
-function voice(time: number): Trace {
-  return (dot, u, lane) => {
-    const height = 36 * Math.sin(u * Math.PI) ** 2;
-    dot.x = 271 + 221 * u;
-    dot.y = 316 + height * Math.sin(u * 33 - time * 4.8) + lane;
-  };
+// Circle the shared screen along the orbit the fans ride.
+function call(dot: Star, u: number, lane: number): void {
+  const angle = 2 * Math.PI * u;
+  const radius = orbit.radius + lane * 3;
+  dot.x = orbit.x + radius * Math.cos(angle);
+  dot.y = orbit.y + radius * orbit.squash * Math.sin(angle);
 }
 
 function clock(dot: Star, u: number, lane: number): void {
-  const angle = Math.PI + 0.32 + 2.3 * u;
-  dot.x = 307 + (238 + lane) * Math.cos(angle);
-  dot.y = 269 + (238 + lane) * Math.sin(angle);
+  const angle = Math.PI + 2 * Math.PI * u;
+  const radius = 238 + Math.abs(lane) * 5;
+  dot.x = 307 + radius * Math.cos(angle);
+  dot.y = 269 + radius * Math.sin(angle);
 }
 
 export function trace(stage: number, time: number): Trace {
   if (stage === 1) return market(time);
-  if (stage === 2) return wheel;
-  if (stage === 3) return warehouse(time);
-  return stage === 4 ? voice(time) : clock;
+  if (stage === 2) return payments;
+  if (stage === 3) return warehouse;
+  return stage === 4 ? call : clock;
 }

@@ -1,0 +1,96 @@
+.cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 44ch) 1fr;
+  align-content: end;
+  align-items: start;
+  gap: 0.5rem 2.5rem;
+  min-height: clamp(680px, 100svh, 1200px);
+  padding: 0 var(--gutter) max(4svh, 28px);
+}
+.cover .art {
+  position: absolute;
+  inset: 6% 0 15%;
+}
+.cover .face {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(black 55%, transparent 94%);
+}
+.cover h1 {
+  grid-column: 1 / -1;
+  position: relative;
+  justify-self: center;
+  font-size: clamp(47px, min(14.5vw, 20svh), 240px);
+  letter-spacing: -0.078em;
+  line-height: 1;
+  font-weight: 560;
+}
+.cover h1 span {
+  color: var(--accent);
+}
+.cover p,
+.cover nav {
+  position: relative;
+  margin-top: 0.8rem;
+  font-size: clamp(1rem, 1.25vw, 1.3rem);
+  line-height: 1.5;
+  text-shadow: 0 0 0.5em var(--paper);
+}
+.cover .intro {
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+.cover nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 0 2rem;
+}
+.cover a {
+  padding-block: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.34em;
+}
+.cover a:hover,
+.cover a:focus-visible {
+  color: var(--accent);
+}
+/* The stage builds the same portrait out of loose grains, so skip the flat one. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .cover .face {
+    display: none;
+  }
+}
+.scene:has(> .still) .face {
+  display: none;
+}
+@media (width < 800px) {
+  .cover {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    min-height: clamp(650px, 100svh, 1040px);
+  }
+  .cover .art {
+    inset: 7% 0 33%;
+  }
+  .cover nav {
+    margin-top: 0;
+    justify-content: center;
+  }
+  .cover p {
+    margin-top: 0.4rem;
+  }
+}
+/* Ivory grains do not show on white paper. */
+@media print {
+  .cover {
+    min-height: 0;
+    padding-top: 2rem;
+  }
+  .cover .art {
+    display: none;
+  }
+}

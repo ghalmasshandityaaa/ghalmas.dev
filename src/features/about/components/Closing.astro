@@ -1,0 +1,22 @@
+---
+import { phillipJob } from '@features/career/data/phillip-job';
+import Chapter from './Chapter.astro';
+---
+
+<Chapter id="jakarta" title="Today, in Jakarta">
+  <p>
+    I’m a {phillipJob.role} at {phillipJob.name}. The tower is Monas, the National Monument.
+  </p>
+  <nav aria-label="More about me">
+    <a href="/cv/">View my CV</a>
+    <a href="/work/">View my work</a>
+  </nav>
+</Chapter>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+  }
+</style>

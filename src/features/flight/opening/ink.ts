@@ -1,14 +1,9 @@
+import { random } from '../random';
+
 export interface Layer {
   dots: Float32Array;
   slots: Uint32Array;
   coverage: number;
-}
-
-function random(seed: number) {
-  return () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
 }
 
 // Interleave foreground and background, so neither flies as a separate sheet.

@@ -1,7 +1,22 @@
 import { describe, expect, test } from 'bun:test';
+import { stoneLight } from '@features/scope/client/sequence';
 import { chapters } from '@features/scope/data/chapters';
 import { diagram } from '@features/scope/lib/diagram';
 import { at } from '@shared/lib/at';
+
+test('stones stay readable at rest and disappear before the observatory, in either direction', () => {
+  for (const height of [390, 844, 900]) {
+    const light = (position: number) => stoneLight(-position * height, 2.3 * height);
+    expect(light(-0.2)).toBe(0);
+    expect(light(-0.1)).toBeGreaterThan(0);
+    expect(light(-0.05)).toBeCloseTo(1);
+    expect(light(0)).toBe(1);
+    expect(light(1.3 * 0.16)).toBeCloseTo(1);
+    expect(light(1.3 * 0.21)).toBeCloseTo(0.5);
+    expect(light(1.3 * 0.3)).toBe(0);
+    expect(light(1.3)).toBe(0);
+  }
+});
 
 // Horizontal paths end in H, portrait paths in V. The last bend fixes the other coordinate.
 function ports(path: string, portrait: boolean): [number, number][] {

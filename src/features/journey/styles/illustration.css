@@ -47,18 +47,31 @@
     animation: journey-signal 1.3s linear var(--delay, 0s) infinite;
   }
   #experience .payment-ring {
-    animation: journey-turn 30s linear infinite;
+    animation: journey-turn var(--period) linear infinite var(--direction);
   }
   #experience .warehouse-core {
     animation: journey-lift 4s ease-in-out infinite alternate;
   }
-  #experience .voice {
-    animation: journey-speak 0.65s ease-in-out var(--delay) infinite alternate;
+  #experience .call-orbit {
+    animation: journey-turn var(--period) linear infinite;
+  }
+  #experience .call-upright {
+    animation: journey-turn var(--period) linear infinite reverse;
+  }
+  #experience .call-depth {
+    animation: journey-depth var(--period) linear var(--delay) infinite;
+  }
+  #experience .call-wave {
+    animation: journey-wave var(--wave) linear var(--delay) infinite;
+  }
+  #experience .call-bar {
+    transform-origin: var(--inner) 0;
+    animation: journey-speak 0.45s ease-in-out var(--delay) infinite alternate;
   }
   #experience .clock-hand {
     animation: journey-turn 60s steps(60) infinite;
   }
-  #experience :is(.ping, .voice) {
+  #experience .ping {
     transform-origin: center;
     transform-box: fill-box;
   }
@@ -99,6 +112,46 @@
 }
 @keyframes journey-speak {
   to {
-    transform: scaleY(0.23);
+    transform: scaleX(0.23);
+  }
+}
+@keyframes journey-wave {
+  from {
+    transform: translateX(var(--from));
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(var(--to));
+    opacity: 0.3;
+  }
+}
+/* One turn of fanAt(): a tile grows and brightens on the near side of the orbit. */
+@keyframes journey-depth {
+  0%,
+  50%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  12.5%,
+  37.5% {
+    transform: scale(1.156);
+    opacity: 0.94;
+  }
+  25% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  62.5%,
+  87.5% {
+    transform: scale(0.844);
+    opacity: 0.66;
+  }
+  75% {
+    transform: scale(0.78);
+    opacity: 0.6;
   }
 }

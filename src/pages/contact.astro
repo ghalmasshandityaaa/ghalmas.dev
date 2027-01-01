@@ -2,6 +2,7 @@
 import Layout from '@layouts/Layout.astro';
 import { LINKEDIN_URL } from '@features/career/constants/linkedin-url.constant';
 import { AUTHOR_NAME } from '@features/layout/constants/author-name.constant';
+import Chapters from '@features/inquiry/components/Chapters.astro';
 import Composer from '@features/inquiry/components/Composer.astro';
 ---
 
@@ -9,23 +10,27 @@ import Composer from '@features/inquiry/components/Composer.astro';
   title={`Contact — ${AUTHOR_NAME}`}
   description={`Discuss a backend engineering project with ${AUTHOR_NAME} in Jakarta, Indonesia.`}
 >
-  <main class="inquiry">
-    <div class="intro">
-      <h1>Let’s talk.</h1>
-      <a href={LINKEDIN_URL}>
-        Message me on LinkedIn
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.5"></path>
-        </svg>
-      </a>
-      <canvas id="courier" width="720" height="422" aria-hidden="true"></canvas>
+  <main>
+    <div class="inquiry" data-still>
+      <div class="intro">
+        <h1>Let’s talk.</h1>
+        <a href={LINKEDIN_URL}>
+          Message me on LinkedIn
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+        </a>
+        {/* Reserves the lead plane's place. The stage draws it on the page canvas. */}
+        <div id="courier"></div>
+      </div>
+      <Composer />
     </div>
-    <Composer />
+    <Chapters />
   </main>
 </Layout>
 
 <script>
-  import '@features/inquiry/scripts/courier';
+  import '@features/inquiry/scripts/scene';
 </script>
 
 <style>
@@ -67,12 +72,10 @@ import Composer from '@features/inquiry/components/Composer.astro';
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
-  canvas {
-    display: block;
+  #courier {
     width: 122%;
     aspect-ratio: 720 / 422;
     margin: -2% 0 0 -14%;
-    height: auto;
   }
   @media (max-width: 820px) {
     .inquiry {
@@ -83,9 +86,14 @@ import Composer from '@features/inquiry/components/Composer.astro';
     h1 {
       font-size: min(21vw, 130px);
     }
-    canvas {
+    #courier {
       width: min(112%, 520px);
       margin: -4% auto -2% -6%;
+    }
+  }
+  @media print {
+    #courier {
+      display: none;
     }
   }
 </style>

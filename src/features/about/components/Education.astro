@@ -1,0 +1,35 @@
+---
+import { education } from '@features/cv/data/education';
+import Chapter from './Chapter.astro';
+
+// Oldest first, so the reader follows the same order as the chapters above.
+const schools = education.toReversed();
+---
+
+<Chapter id="education" title="Learning and teaching">
+  {schools.map(({ school, dates, degree, teaching }) => (
+    <div>
+      <h3>{school}</h3>
+      <p>
+        {degree.split(' · ').map((part, index) => (
+          <>
+            {index > 0 && <br />}
+            {part}
+          </>
+        ))}
+      </p>
+      <p class="when">{dates}</p>
+      {teaching && <p>{teaching}</p>}
+    </div>
+  ))}
+</Chapter>
+
+<style>
+  h3 {
+    font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+    font-weight: 540;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+</style>

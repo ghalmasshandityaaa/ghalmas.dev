@@ -1,0 +1,21 @@
+---
+import '../styles/chapter.css';
+import '../styles/compositions.css';
+
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section id={id} class="chapter" aria-labelledby={`${id}-title`} data-chapter={id}>
+  <div class="scene">
+    <div class="art" aria-hidden="true"></div>
+    <h2 id={`${id}-title`}>{title}</h2>
+    <div class="copy">
+      <slot />
+    </div>
+  </div>
+</section>
